@@ -1,0 +1,23 @@
+{
+  "name": "nightgate-studios-bot",
+  "version": "1.0.0",
+  "description": "Official Discord bot for NIGHTGATE STUDIOS — community management, studio info, and automation.",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "deploy": "node src/deploy-commands.js"
+  },
+  "keywords": [
+    "discord",
+    "discord-bot",
+    "discordjs",
+    "nightgate-studios"
+  ],
+  "author": "NIGHTGATE STUDIOS",
+  "license": "MIT",
+  "dependencies": {
+    "discord.js": "^14.16.3",
+    "dotenv": "^16.4.5"
+  }
+}
