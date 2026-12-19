@@ -76,6 +76,34 @@ module.exports = {
       });
     }
 
+    if (interaction.isStringSelectMenu() && interaction.customId === 'ann_lang') {
+      const lang = interaction.values[0];
+      const ch = (k) => { const f = interaction.guild.channels.cache.find((c) => c.name.includes(k)); return f ? `<#${f.id}>` : `#${k}`; };
+
+      if (lang === 'ar') {
+        const embed = new EmbedBuilder()
+          .setColor(0x5865f2)
+          .setTitle('📢 أهلاً بكم في استديو نايت جيت')
+          .setDescription(`السيرفر الرسمي لاستديو الألعاب أصبح متاحاً الآن\nتابعوا هنا أحدث الإعلانات وأخبار الألعاب والتحديثات\n\nدليل السيرفر ${ch('about')}\nقوانين المجتمع ${ch('rules')}\nدليل الرتب ${ch('roles-info')}\nأخبار لعبة غضب الأثير ${ch('etherwrath-news')}\nتحديثات التطوير ${ch('dev-updates')}`)
+          .setFooter({ text: 'NIGHTGATE STUDIOS • Announcements' });
+        return interaction.reply({ embeds: [embed], flags: MessageFlags.Ephemeral });
+      }
+
+      const annTexts = {
+        es: `📢 **Bienvenidos a NIGHTGATE STUDIOS**\n¡Nuestro servidor oficial ya está abierto!\n• ${ch('about')} • ${ch('rules')} • ${ch('etherwrath-news')} • ${ch('dev-updates')}`,
+        fr: `📢 **Bienvenue chez NIGHTGATE STUDIOS**\nNotre serveur officiel est maintenant ouvert !\n• ${ch('about')} • ${ch('rules')} • ${ch('etherwrath-news')} • ${ch('dev-updates')}`,
+        de: `📢 **Willkommen bei NIGHTGATE STUDIOS**\nUnser offizieller Server ist jetzt live!\n• ${ch('about')} • ${ch('rules')} • ${ch('etherwrath-news')} • ${ch('dev-updates')}`,
+        tr: `📢 **NIGHTGATE STUDIOS’a Hoş Geldiniz**\nResmi sunucumuz artık aktif!\n• ${ch('about')} • ${ch('rules')} • ${ch('etherwrath-news')} • ${ch('dev-updates')}`,
+        ja: `📢 **NIGHTGATE STUDIOS へようこそ**\n公式サーバーがオープンしました！\n• ${ch('about')} • ${ch('rules')} • ${ch('etherwrath-news')} • ${ch('dev-updates')}`,
+      };
+      const embed = new EmbedBuilder()
+        .setColor(0x5865f2)
+        .setTitle('📢 NIGHTGATE STUDIOS')
+        .setDescription(annTexts[lang] || `Our official game studio server is now live! Follow announcements, releases & dev updates here.\n• ${ch('about')} • ${ch('rules')} • ${ch('etherwrath-news')} • ${ch('dev-updates')}`)
+        .setFooter({ text: 'NIGHTGATE STUDIOS • Announcements' });
+      return interaction.reply({ embeds: [embed], flags: MessageFlags.Ephemeral });
+    }
+
     if (interaction.isStringSelectMenu() && interaction.customId === 'dev_lang') {
       const lang = interaction.values[0];
       const ch = (k) => { const f = interaction.guild.channels.cache.find((c) => c.name.includes(k)); return f ? `<#${f.id}>` : `#${k}`; };
