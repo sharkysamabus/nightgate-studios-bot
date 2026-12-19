@@ -326,34 +326,41 @@ module.exports = {
 
     if (interaction.isStringSelectMenu() && interaction.customId === 'roles_lang') {
       const lang = interaction.values[0];
+      const ch = (k) => { const f = interaction.guild.channels.cache.find((c) => c.name.includes(k)); return f ? `<#${f.id}>` : `#${k}`; };
+      const rl = (k) => { const f = interaction.guild.roles.cache.find((r) => r.name.includes(k)); return f ? `<@&${f.id}>` : k; };
+
+      if (lang === 'ar') {
+        const embed = new EmbedBuilder()
+          .setColor(0x5865f2)
+          .setTitle('🎭 الرتب واللغات')
+          .setDescription('يمكنك تعديل لغاتك ورومات الألعاب في أي وقت من قسم القنوات والرتب في أعلى السيرفر\nاضغط على الزر بالأسفل لفتح رومات لعبة غضب الأثير')
+          .addFields(
+            { name: '🏅 دليل الرتب الكامل', value: `تعرّف على مزايا كل رتبة في ${ch('roles-info')}` },
+            { name: '💎 مزايا داعمي السيرفر', value: `للتقديم على رتبة ${rl('Playtester')} افتح ${ch('boosters')}` }
+          )
+          .setFooter({ text: 'NIGHTGATE STUDIOS • Roles' });
+        const row = new ActionRowBuilder().addComponents(
+          new ButtonBuilder().setCustomId('role_etherwrath').setLabel('⚔️ غضب الأثير').setStyle(ButtonStyle.Primary)
+        );
+        return interaction.reply({ embeds: [embed], components: [row], flags: MessageFlags.Ephemeral });
+      }
+
       const rolesText = {
-        ar: '🎭 **الرتب واللغات — NIGHTGATE STUDIOS**\nيمكنك تعديل لغاتك وقنوات الألعاب في أي وقت من قسم **Channels & Roles** في أعلى السيرفر، أو اضغط على زر **EtherWrath** لفتح رومات اللعبة.',
-        es: '🎭 **Roles e Idiomas — NIGHTGATE STUDIOS**\nPuedes cambiar tus idiomas y canales de juegos en **Channels & Roles** arriba del servidor, o pulsar el botón **EtherWrath**.',
-        fr: '🎭 **Rôles et Langues — NIGHTGATE STUDIOS**\nVous pouvez modifier vos langues et salons de jeux dans **Channels & Roles** en haut du serveur.',
-        de: '🎭 **Rollen & Sprachen — NIGHTGATE STUDIOS**\nDu kannst deine Sprachen und Spielkanäle jederzeit oben unter **Channels & Roles** anpassen.',
-        tr: '🎭 **Roller ve Diller — NIGHTGATE STUDIOS**\nDillerinizi ve oyun kanallarınızı istediğiniz zaman sunucunun üstündeki **Channels & Roles** bölümünden değiştirebilirsiniz.',
-        ja: '🎭 **ロールと言語 — NIGHTGATE STUDIOS**\nサーバー上部の **Channels & Roles** からいつでも言語やゲームチャンネルを変更できます。',
-        pt: '🎭 **Cargos e Idiomas — NIGHTGATE STUDIOS**\nVocê pode alterar seus idiomas e canais de jogos em **Channels & Roles** no topo do servidor.',
-        ru: '🎭 **Роли и языки — NIGHTGATE STUDIOS**\nВы можете изменить языки и игровые каналы в разделе **Channels & Roles** вверху сервера.',
-        ko: '🎭 **역할 및 언어 — NIGHTGATE STUDIOS**\n서버 상단의 **Channels & Roles**에서 언제든지 언어와 게임 채널을 변경할 수 있습니다.',
-        zh: '🎭 **身份组与语言 — NIGHTGATE STUDIOS**\n你可以随时在服务器顶部的 **Channels & Roles** 中更改语言和游戏频道。',
-        it: '🎭 **Ruoli e Lingue — NIGHTGATE STUDIOS**\nPuoi modificare lingue e canali di gioco in **Channels & Roles** in cima al server.',
-        nl: '🎭 **Rollen & Talen — NIGHTGATE STUDIOS**\nJe kunt je talen en gamekanalen altijd aanpassen via **Channels & Roles** bovenaan de server.',
-        pl: '🎭 **Role i Języki — NIGHTGATE STUDIOS**\nMożesz zmienić swoje języki i kanały gier w **Channels & Roles** na górze serwera.',
-        hi: '🎭 **रोल्स और भाषाएँ — NIGHTGATE STUDIOS**\nआप सर्वर के ऊपर **Channels & Roles** से अपनी भाषा और गेम चैनल कभी भी बदल सकते हैं।',
-        id: '🎭 **Peran & Bahasa — NIGHTGATE STUDIOS**\nKamu bisa mengubah bahasa dan channel game kapan saja di **Channels & Roles** di bagian atas server.',
-        sv: '🎭 **Roller & Språk — NIGHTGATE STUDIOS**\nDu kan ändra språk och spelkanaler när som helst via **Channels & Roles** högst upp på servern.',
-        el: '🎭 **Ρόλοι & Γλώσσες — NIGHTGATE STUDIOS**\nΜπορείτε να αλλάξετε γλώσσες και κανάλια παιχνιδιών από το **Channels & Roles** στην κορυφή.',
-        uk: '🎭 **Ролі та мови — NIGHTGATE STUDIOS**\nВи можете змінити мови та ігрові канали у розділі **Channels & Roles** угорі сервера.',
-        vi: '🎭 **Vai trò & Ngôn ngữ — NIGHTGATE STUDIOS**\nBạn có thể thay đổi ngôn ngữ và kênh game tại **Channels & Roles** ở đầu máy chủ.',
-        th: '🎭 **ยศและภาษา — NIGHTGATE STUDIOS**\nคุณสามารถเปลี่ยนภาษาและห้องเกมได้ที่ **Channels & Roles** ด้านบนสุดของเซิร์ฟเวอร์',
-        tl: '🎭 **Mga Role at Wika — NIGHTGATE STUDIOS**\nMaaari mong palitan ang iyong wika at game channels sa **Channels & Roles** sa itaas ng server.',
-        ms: '🎭 **Peranan & Bahasa — NIGHTGATE STUDIOS**\nAnda boleh tukar bahasa dan saluran permainan di **Channels & Roles** di bahagian atas pelayan.',
-        fa: '🎭 **نقش‌ها و زبان‌ها — NIGHTGATE STUDIOS**\nمی‌توانید زبان‌ها و کانال‌های بازی را از بخش **Channels & Roles** در بالای سرور تغییر دهید.'
+        es: `🎭 **Roles e Idiomas**\nCambia tus idiomas y juegos en **Channels & Roles**.\n• Guía: ${ch('roles-info')}\n• Boosters: ${ch('boosters')}`,
+        fr: `🎭 **Rôles et Langues**\nModifiez vos langues et jeux dans **Channels & Roles**.\n• Guide : ${ch('roles-info')}\n• Boosters : ${ch('boosters')}`,
+        de: `🎭 **Rollen & Sprachen**\nÄndere Sprachen und Spiele oben unter **Channels & Roles**.\n• Guide: ${ch('roles-info')}\n• Boosters: ${ch('boosters')}`,
+        tr: `🎭 **Roller ve Diller**\nDillerinizi ve oyunlarınızı **Channels & Roles** bölümünden değiştirin.\n• Rehber: ${ch('roles-info')}\n• Boosters: ${ch('boosters')}`,
+        ja: `🎭 **ロールと言語**\n**Channels & Roles** からいつでも変更できます。\n• ガイド: ${ch('roles-info')}\n• Boosters: ${ch('boosters')}`,
       };
-      const text = rolesText[lang];
-      if (!text) return;
-      return interaction.reply({ content: text, flags: MessageFlags.Ephemeral });
+      const embed = new EmbedBuilder()
+        .setColor(0x5865f2)
+        .setTitle('🎭 Roles & Languages')
+        .setDescription(rolesText[lang] || `Customize your **24 languages** and games in **Channels & Roles**.\n• Guide: ${ch('roles-info')}\n• Boosters: ${ch('boosters')}`)
+        .setFooter({ text: 'NIGHTGATE STUDIOS • Roles' });
+      const row = new ActionRowBuilder().addComponents(
+        new ButtonBuilder().setCustomId('role_etherwrath').setLabel('⚔️ EtherWrath').setStyle(ButtonStyle.Primary)
+      );
+      return interaction.reply({ embeds: [embed], components: [row], flags: MessageFlags.Ephemeral });
     }
 
     if (interaction.isStringSelectMenu() && interaction.customId === 'general_lang') {
