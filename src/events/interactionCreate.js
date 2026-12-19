@@ -315,8 +315,17 @@ module.exports = {
     }
 
     if (interaction.isButton()) {
-      // Open Playtester application modal
+      // Open Playtester application modal (Server Boosters only!)
       if (interaction.customId === 'apply_playtester') {
+        const isBooster = Boolean(interaction.member.premiumSince);
+        const isAdmin = interaction.member.permissions.has(PermissionFlagsBits.Administrator);
+        if (!isBooster && !isAdmin) {
+          return interaction.reply({
+            content: '💎 This application is exclusive to **Server Boosters** only! Boost **NIGHTGATE STUDIOS** to apply for **Playtester**.\nهذا الطلب حصري لداعمي السيرفر (**Server Boosters**) فقط!',
+            flags: MessageFlags.Ephemeral,
+          });
+        }
+
         const modal = new ModalBuilder()
           .setCustomId('playtest_modal')
           .setTitle('🎮 Playtester Application | طلب اختبار اللعبة');
