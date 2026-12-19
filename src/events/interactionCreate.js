@@ -11,10 +11,39 @@ const {
   TextInputBuilder,
   TextInputStyle,
 } = require('discord.js');
+const { tempVoiceRooms } = require('../utils/tempVoice');
 
 module.exports = {
   name: Events.InteractionCreate,
   async execute(interaction) {
+    // Handle TempVoice rename modal
+    if (interaction.isModalSubmit() && interaction.customId === 'tv_rename_modal') {
+      const vc = interaction.member.voice?.channel;
+      if (!vc || tempVoiceRooms.get(vc.id) !== interaction.user.id) {
+        return interaction.reply({ content: 'You must be in your own temporary voice room.', flags: MessageFlags.Ephemeral });
+      }
+      const newName = interaction.fields.getTextInputValue('tv_new_name').slice(0, 90);
+      await vc.setName(newName).catch(() => {});
+      return interaction.reply({ content: `Room renamed to **${newName}**! ✅`, flags: MessageFlags.Ephemeral });
+    }
+
+    // Handle TempVoice limit modal
+    if (interaction.isModalSubmit() && interaction.customId === 'tv_limit_modal') {
+      const vc = interaction.member.voice?.channel;
+      if (!vc || tempVoiceRooms.get(vc.id) !== interaction.user.id) {
+        return interaction.reply({ content: 'You must be in your own temporary voice room.', flags: MessageFlags.Ephemeral });
+      }
+      const limit = parseInt(interaction.fields.getTextInputValue('tv_new_limit'), 10);
+      if (isNaN(limit) || limit < 0 || limit > 99) {
+        return interaction.reply({ content: 'Please enter a valid number between 0 and 99.', flags: MessageFlags.Ephemeral });
+      }
+      await vc.setUserLimit(limit).catch(() => {});
+      return interaction.reply({
+        content: limit === 0 ? 'User limit removed! ✅' : `User limit set to **${limit}**! ✅`,
+        flags: MessageFlags.Ephemeral,
+      });
+    }
+
     // Handle Playtester application modal submit
     if (interaction.isModalSubmit() && interaction.customId === 'playtest_modal') {
       const device = interaction.fields.getTextInputValue('pt_device');
@@ -342,6 +371,54 @@ module.exports = {
     }
 
     if (interaction.isButton()) {
+      // TempVoice control panel buttons
+      if (interaction.customId.startsWith('tv_')) {
+        const vc = interaction.member.voice?.channel;
+        if (!vc || !tempVoiceRooms.has(vc.id)) {
+          return interaction.reply({ content: 'Join a temporary voice room first!', flags: MessageFlags.Ephemeral });
+        }
+        const ownerId = tempVoiceRooms.get(vc.id);
+
+        if (interaction.customId === 'tv_claim') {
+          if (vc.members.has(ownerId)) {
+            return interaction.reply({ content: 'The owner is still in this room!', flags: MessageFlags.Ephemeral });
+          }
+          tempVoiceRooms.set(vc.id, interaction.user.id);
+          return interaction.reply({ content: `👑 You are now the owner of **${vc.name}**!`, flags: MessageFlags.Ephemeral });
+        }
+
+        if (ownerId !== interaction.user.id) {
+          return interaction.reply({ content: 'Only the room owner can use this button.', flags: MessageFlags.Ephemeral });
+        }
+
+        if (interaction.customId === 'tv_lock') {
+          await vc.permissionOverwrites.edit(interaction.guild.roles.everyone, { Connect: false });
+          return interaction.reply({ content: '🔒 Room locked!', flags: MessageFlags.Ephemeral });
+        }
+        if (interaction.customId === 'tv_unlock') {
+          await vc.permissionOverwrites.edit(interaction.guild.roles.everyone, { Connect: null });
+          return interaction.reply({ content: '🔓 Room unlocked!', flags: MessageFlags.Ephemeral });
+        }
+        if (interaction.customId === 'tv_rename') {
+          const modal = new ModalBuilder().setCustomId('tv_rename_modal').setTitle('✏️ Rename Voice Room');
+          modal.addComponents(
+            new ActionRowBuilder().addComponents(
+              new TextInputBuilder().setCustomId('tv_new_name').setLabel('New room name').setStyle(TextInputStyle.Short).setRequired(true)
+            )
+          );
+          return interaction.showModal(modal);
+        }
+        if (interaction.customId === 'tv_limit') {
+          const modal = new ModalBuilder().setCustomId('tv_limit_modal').setTitle('👥 Set User Limit');
+          modal.addComponents(
+            new ActionRowBuilder().addComponents(
+              new TextInputBuilder().setCustomId('tv_new_limit').setLabel('User limit (0 = unlimited, max 99)').setStyle(TextInputStyle.Short).setRequired(true)
+            )
+          );
+          return interaction.showModal(modal);
+        }
+      }
+
       // Open Playtester application modal (Server Boosters only!)
       if (interaction.customId === 'apply_playtester') {
         const isBooster = Boolean(interaction.member.premiumSince);
