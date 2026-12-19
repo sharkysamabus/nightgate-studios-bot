@@ -200,29 +200,50 @@ module.exports = {
 
     if (interaction.isStringSelectMenu() && interaction.customId === 'general_lang') {
       const lang = interaction.values[0];
+      const rulesCh = interaction.guild.channels.cache.find((c) => c.name.includes('rules'));
+      const showCh = interaction.guild.channels.cache.find((c) => c.name.includes('showcase'));
+      const botCh = interaction.guild.channels.cache.find((c) => c.name.includes('bot-commands'));
+      const rM = rulesCh ? `<#${rulesCh.id}>` : '#rules';
+      const sM = showCh ? `<#${showCh.id}>` : '#showcase';
+      const bM = botCh ? `<#${botCh.id}>` : '#bot-commands';
+
+      if (lang === 'ar') {
+        const embed = new EmbedBuilder()
+          .setColor(0x5865f2)
+          .setTitle('💬 أهلاً بكم في الشات العام')
+          .setDescription(`مرحباً بكم في ساحة النقاش الرئيسية للاستديو\nشاركوا الحديث عن الألعاب وتعرفوا على المجتمع\n\nراجع القوانين ${rM}\nشارك إبداعاتك في ${sM}\nاستخدم أوامر البوت في ${bM}`)
+          .setFooter({ text: 'NIGHTGATE STUDIOS • الشات العام' });
+        return interaction.reply({ embeds: [embed], flags: MessageFlags.Ephemeral });
+      }
+
       const genText = {
-        ar: '💬 **أهلاً بكم في الشات العام — NIGHTGATE STUDIOS**\nمرحباً بكم في ساحة النقاش الرئيسية للاستديو! شاركوا الحديث عن الألعاب وتعرفوا على المجتمع.',
-        es: '💬 **Bienvenidos al Chat General — NIGHTGATE STUDIOS**\n¡Bienvenidos al punto de encuentro principal! Habla de juegos y conoce a la comunidad.',
-        fr: '💬 **Bienvenue dans le Chat Général — NIGHTGATE STUDIOS**\nBienvenue dans le salon principal ! Discutez de jeux et rencontrez la communauté.',
-        de: '💬 **Willkommen im Allgemeinen Chat — NIGHTGATE STUDIOS**\nWillkommen im Haupttreffpunkt! Tauscht euch über Spiele aus und lernt die Community kennen.',
-        tr: '💬 **Genel Sohbete Hoş Geldiniz — NIGHTGATE STUDIOS**\nStüdyonun ana buluşma noktasına hoş geldiniz! Oyunlar hakkında sohbet edin.',
-        ja: '💬 **ジェネラルチャットへようこそ — NIGHTGATE STUDIOS**\nスタジオのメインチャットです！ゲームについて語り合いましょう。',
-        pt: '💬 **Bem-vindos ao Chat Geral — NIGHTGATE STUDIOS**\nBem-vindos ao ponto de encontro principal! Conversem sobre jogos.',
-        ru: '💬 **Добро пожаловать в Общий чат — NIGHTGATE STUDIOS**\nОбщайтесь об играх и знакомьтесь с сообществом!',
-        ko: '💬 **일반 채팅방에 오신 것을 환영합니다 — NIGHTGATE STUDIOS**\n게임 이야기를 나누고 커뮤니티와 소통해 보세요!',
-        zh: '💬 **欢迎来到综合聊天室 — NIGHTGATE STUDIOS**\n欢迎来到工作室主聊天室！畅聊游戏，结识伙伴。',
-        it: '💬 **Benvenuti nella Chat Generale — NIGHTGATE STUDIOS**\nParlate di giochi e conoscete la community!',
-        nl: '💬 **Welkom in de Algemene Chat — NIGHTGATE STUDIOS**\nPraat over games en ontmoet de community!',
-        pl: '💬 **Witamy na Czacie Ogólnym — NIGHTGATE STUDIOS**\nRozmawiaj o grach i poznaj społeczność!',
-        hi: '💬 **सामान्य चैट में आपका स्वागत है — NIGHTGATE STUDIOS**\nगेम्स के बारे में बात करें और समुदाय से जुड़ें!',
-        id: '💬 **Selamat Datang di Obrolan Umum — NIGHTGATE STUDIOS**\nBahas game dan kenali komunitas kami!',
-        sv: '💬 **Välkommen till Allmän Chatt — NIGHTGATE STUDIOS**\nPrata om spel och lär känna gemenskapen!',
-        el: '💬 **Καλώς ήρθατε στο Γενικό Chat — NIGHTGATE STUDIOS**\nΣυζητήστε για παιχνίδια και γνωρίστε την κοινότητα!',
-        uk: '💬 **Ласкаво просимо до Загального чату — NIGHTGATE STUDIOS**\nСпілкуйтеся про ігри та знайомтеся зі спільнотою!'
+        es: `💬 **Bienvenidos al Chat General**\n¡Habla de juegos y conoce a la comunidad!\n• ${rM} • ${sM} • ${bM}`,
+        fr: `💬 **Bienvenue dans le Chat Général**\nDiscutez de jeux et rencontrez la communauté !\n• ${rM} • ${sM} • ${bM}`,
+        de: `💬 **Willkommen im Allgemeinen Chat**\nTauscht euch über Spiele aus!\n• ${rM} • ${sM} • ${bM}`,
+        tr: `💬 **Genel Sohbete Hoş Geldiniz**\nOyunlar hakkında sohbet edin!\n• ${rM} • ${sM} • ${bM}`,
+        ja: `💬 **ジェネラルチャットへようこそ**\nゲームについて語り合いましょう！\n• ${rM} • ${sM} • ${bM}`,
+        pt: `💬 **Bem-vindos ao Chat Geral**\nConversem sobre jogos!\n• ${rM} • ${sM} • ${bM}`,
+        ru: `💬 **Добро пожаловать в Общий чат**\nОбщайтесь об играх и знакомьтесь!\n• ${rM} • ${sM} • ${bM}`,
+        ko: `💬 **일반 채팅방에 오신 것을 환영합니다**\n게임 이야기를 나눠보세요!\n• ${rM} • ${sM} • ${bM}`,
+        zh: `💬 **欢迎来到综合聊天室**\n畅聊游戏，结识伙伴！\n• ${rM} • ${sM} • ${bM}`,
+        it: `💬 **Benvenuti nella Chat Generale**\nParlate di giochi!\n• ${rM} • ${sM} • ${bM}`,
+        nl: `💬 **Welkom in de Algemene Chat**\nPraat over games!\n• ${rM} • ${sM} • ${bM}`,
+        pl: `💬 **Witamy na Czacie Ogólnym**\nRozmawiaj o grach!\n• ${rM} • ${sM} • ${bM}`,
+        hi: `💬 **सामान्य चैट में आपका स्वागत है**\nगेम्स के बारे में बात करें!\n• ${rM} • ${sM} • ${bM}`,
+        id: `💬 **Selamat Datang di Obrolan Umum**\nBahas game dan kenali komunitas!\n• ${rM} • ${sM} • ${bM}`,
+        sv: `💬 **Välkommen till Allmän Chatt**\nPrata om spel!\n• ${rM} • ${sM} • ${bM}`,
+        el: `💬 **Καλώς ήρθατε στο Γενικό Chat**\nΣυζητήστε για παιχνίδια!\n• ${rM} • ${sM} • ${bM}`,
+        uk: `💬 **Ласкаво просимо до Загального чату**\nСпілкуйтеся про ігри!\n• ${rM} • ${sM} • ${bM}`,
+        vi: `💬 **Chào mừng đến Chat chung**\nCùng trò chuyện về game!\n• ${rM} • ${sM} • ${bM}`,
+        th: `💬 **ยินดีต้อนรับสู่แชททั่วไป**\nพูดคุยเรื่องเกมและทำความรู้จักกัน!\n• ${rM} • ${sM} • ${bM}`,
+        tl: `💬 **Maligayang pagdating sa General Chat**\nMag-usap tungkol sa mga laro!\n• ${rM} • ${sM} • ${bM}`,
+        ms: `💬 **Selamat datang ke Sembang Umum**\nBerbual tentang permainan!\n• ${rM} • ${sM} • ${bM}`,
+        fa: `💬 **به چت عمومی خوش آمدید**\nدرباره بازی‌ها گفتگو کنید\n• ${rM} • ${sM} • ${bM}`
       };
       const text = genText[lang];
       if (!text) return;
-      return interaction.reply({ content: text, flags: MessageFlags.Ephemeral });
+      const embed = new EmbedBuilder().setColor(0x5865f2).setDescription(text).setFooter({ text: 'NIGHTGATE STUDIOS • Community' });
+      return interaction.reply({ embeds: [embed], flags: MessageFlags.Ephemeral });
     }
 
     if (interaction.isStringSelectMenu() && interaction.customId === 'ticket_lang') {
