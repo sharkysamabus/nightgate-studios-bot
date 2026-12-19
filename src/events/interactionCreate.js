@@ -76,6 +76,34 @@ module.exports = {
       });
     }
 
+    if (interaction.isStringSelectMenu() && interaction.customId === 'dev_lang') {
+      const lang = interaction.values[0];
+      const ch = (k) => { const f = interaction.guild.channels.cache.find((c) => c.name.includes(k)); return f ? `<#${f.id}>` : `#${k}`; };
+
+      if (lang === 'ar') {
+        const embed = new EmbedBuilder()
+          .setColor(0x3b82f6)
+          .setTitle('🚀 تحديثات التطوير')
+          .setDescription(`هنا ننشر أحدث أخبار التطوير وكواليس العمل وتحديثات مشاريع الاستديو\n\nللإعلانات الرسمية ${ch('announcements')}\nلأخبار لعبة غضب الأثير ${ch('etherwrath-news')}\nللاقتراحات والأفكار ${ch('suggestions')}\nلبلاغات الأخطاء ${ch('bug-reports')}`)
+          .setFooter({ text: 'NIGHTGATE STUDIOS • Dev Updates' });
+        return interaction.reply({ embeds: [embed], flags: MessageFlags.Ephemeral });
+      }
+
+      const devTexts = {
+        es: `🚀 **Actualizaciones de Desarrollo**\nAquí publicamos registros de desarrollo y novedades del estudio.\n• ${ch('announcements')} • ${ch('etherwrath-news')} • ${ch('suggestions')} • ${ch('bug-reports')}`,
+        fr: `🚀 **Mises à jour de Développement**\nSuivez les devlogs et les avancées du studio ici.\n• ${ch('announcements')} • ${ch('etherwrath-news')} • ${ch('suggestions')} • ${ch('bug-reports')}`,
+        de: `🚀 **Entwicklungs-Updates**\nHier posten wir Devlogs und Fortschritte des Studios.\n• ${ch('announcements')} • ${ch('etherwrath-news')} • ${ch('suggestions')} • ${ch('bug-reports')}`,
+        tr: `🚀 **Geliştirme Güncellemeleri**\nStüdyo geliştirme notları ve güncellemeleri burada paylaşılır.\n• ${ch('announcements')} • ${ch('etherwrath-news')} • ${ch('suggestions')} • ${ch('bug-reports')}`,
+        ja: `🚀 **開発アップデート**\nスタジオの開発ログや進捗をここで共有します。\n• ${ch('announcements')} • ${ch('etherwrath-news')} • ${ch('suggestions')} • ${ch('bug-reports')}`,
+      };
+      const embed = new EmbedBuilder()
+        .setColor(0x3b82f6)
+        .setTitle('🚀 Dev Updates')
+        .setDescription(devTexts[lang] || `Here we share devlogs, patch notes, and behind-the-scenes studio progress.\n• ${ch('announcements')} • ${ch('etherwrath-news')} • ${ch('suggestions')} • ${ch('bug-reports')}`)
+        .setFooter({ text: 'NIGHTGATE STUDIOS • Dev Updates' });
+      return interaction.reply({ embeds: [embed], flags: MessageFlags.Ephemeral });
+    }
+
     if (interaction.isStringSelectMenu() && interaction.customId === 'boosters_lang') {
       const lang = interaction.values[0];
       const ch = (k) => { const f = interaction.guild.channels.cache.find((c) => c.name.includes(k)); return f ? `<#${f.id}>` : `#${k}`; };
