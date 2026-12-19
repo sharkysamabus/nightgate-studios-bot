@@ -79,7 +79,12 @@ module.exports = {
     if (interaction.isStringSelectMenu() && interaction.customId === 'boosters_lang') {
       const lang = interaction.values[0];
       const ch = (k) => { const f = interaction.guild.channels.cache.find((c) => c.name.includes(k)); return f ? `<#${f.id}>` : `#${k}`; };
-      const rl = (k) => { const f = interaction.guild.roles.cache.find((r) => r.name.includes(k)); return f ? `<@&${f.id}>` : k; };
+      const rl = (k) => {
+        const f = interaction.guild.roles.cache.find((r) =>
+          k === 'Founder' ? r.name.includes('Founder') && !r.name.includes('Co-Founder') : r.name.includes(k)
+        );
+        return f ? `<@&${f.id}>` : k;
+      };
 
       if (lang === 'ar') {
         const embed = new EmbedBuilder()
@@ -120,7 +125,12 @@ module.exports = {
       const lang = interaction.values[0];
       const isAbout = interaction.customId === 'about_lang';
       const ch = (k) => { const f = interaction.guild.channels.cache.find((c) => c.name.includes(k)); return f ? `<#${f.id}>` : `#${k}`; };
-      const rl = (k) => { const f = interaction.guild.roles.cache.find((r) => r.name.includes(k)); return f ? `<@&${f.id}>` : k; };
+      const rl = (k) => {
+        const f = interaction.guild.roles.cache.find((r) =>
+          k === 'Founder' ? r.name.includes('Founder') && !r.name.includes('Co-Founder') : r.name.includes(k)
+        );
+        return f ? `<@&${f.id}>` : k;
+      };
 
       if (isAbout && lang === 'ar') {
         const embed = new EmbedBuilder()
