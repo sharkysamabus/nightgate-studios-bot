@@ -154,7 +154,12 @@ module.exports = {
         id: '🎛️ **Panel TempVoice**\nMasuk ke **➕・Join to Create** untuk membuat ruang suara pribadimu.\n🔒 Lock | 🔓 Unlock | ✏️ Rename | 👥 Limit | 👑 Claim',
         sv: '🎛️ **TempVoice-panel**\nGå med i **➕・Join to Create** för att skapa ditt eget röstkanal.\n🔒 Lock | 🔓 Unlock | ✏️ Rename | 👥 Limit | 👑 Claim',
         el: '🎛️ **Πίνακας TempVoice**\nΜπείτε στο **➕・Join to Create** για να δημιουργήσετε το δικό σας κανάλι.\n🔒 Lock | 🔓 Unlock | ✏️ Rename | 👥 Limit | 👑 Claim',
-        uk: '🎛️ **Панель TempVoice**\nЗайдіть у **➕・Join to Create**, щоб створити власний голосовий канал.\n🔒 Lock | 🔓 Unlock | ✏️ Rename | 👥 Limit | 👑 Claim'
+        uk: '🎛️ **Панель TempVoice**\nЗайдіть у **➕・Join to Create**, щоб створити власний голосовий канал.\n🔒 Lock | 🔓 Unlock | ✏️ Rename | 👥 Limit | 👑 Claim',
+        vi: '🎛️ **Bảng điều khiển TempVoice**\nTham gia **➕・Join to Create** để tự tạo phòng thoại riêng.\n🔒 Lock | 🔓 Unlock | ✏️ Rename | 👥 Limit | 👑 Claim',
+        th: '🎛️ **แผงควบคุม TempVoice**\nเข้าห้อง **➕・Join to Create** เพื่อสร้างห้องเสียงส่วนตัว\n🔒 Lock | 🔓 Unlock | ✏️ Rename | 👥 Limit | 👑 Claim',
+        tl: '🎛️ **TempVoice Control Panel**\nSumali sa **➕・Join to Create** para gumawa ng sarili mong voice channel.\n🔒 Lock | 🔓 Unlock | ✏️ Rename | 👥 Limit | 👑 Claim',
+        ms: '🎛️ **Panel TempVoice**\nSertai **➕・Join to Create** untuk buat saluran suara peribadi.\n🔒 Lock | 🔓 Unlock | ✏️ Rename | 👥 Limit | 👑 Claim',
+        fa: '🎛️ **پنل کنترل TempVoice**\nبرای ساخت کانال صوتی خصوصی وارد **➕・Join to Create** شوید.\n🔒 Lock | 🔓 Unlock | ✏️ Rename | 👥 Limit | 👑 Claim'
       };
       const text = tvText[lang];
       if (!text) return;
