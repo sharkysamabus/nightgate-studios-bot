@@ -76,6 +76,44 @@ module.exports = {
       });
     }
 
+    if (interaction.isStringSelectMenu() && (interaction.customId === 'about_lang' || interaction.customId === 'rolesinfo_lang')) {
+      const lang = interaction.values[0];
+      const isAbout = interaction.customId === 'about_lang';
+      const aboutTexts = {
+        ar: '🏰 **حول NIGHTGATE STUDIOS**\nأهلاً بكم في السيرفر الرسمي لاستديو **NIGHTGATE STUDIOS**!\n• **24 لغة** في **Channels & Roles**\n• **EtherWrath:** أخبار، نقاش، منتديات أفكار وبلاغات\n• **TempVoice:** ادخل **➕・Join to Create**\n• **الدعم:** `#🎫・support-tickets`\n• **الأوامر:** `/help`',
+        es: '🏰 **Sobre NIGHTGATE STUDIOS**\n24 idiomas, **EtherWrath**, **TempVoice**, soporte por tickets y `/help`.',
+        fr: '🏰 **À propos de NIGHTGATE STUDIOS**\n24 langues, **EtherWrath**, **TempVoice**, tickets et `/help`.',
+        de: '🏰 **Über NIGHTGATE STUDIOS**\n24 Sprachen, **EtherWrath**, **TempVoice**, Tickets und `/help`.',
+        tr: '🏰 **NIGHTGATE STUDIOS Hakkında**\n24 dil, **EtherWrath**, **TempVoice**, ticket desteği ve `/help`.',
+        ja: '🏰 **NIGHTGATE STUDIOS について**\n24言語、**EtherWrath**、**TempVoice**、チケット、`/help`。',
+        pt: '🏰 **Sobre NIGHTGATE STUDIOS**\n24 idiomas, **EtherWrath**, **TempVoice**, tickets e `/help`.',
+        ru: '🏰 **О NIGHTGATE STUDIOS**\n24 языка, **EtherWrath**, **TempVoice**, тикеты и `/help`.',
+        ko: '🏰 **NIGHTGATE STUDIOS 소개**\n24개 언어, **EtherWrath**, **TempVoice**, 티켓 및 `/help`.',
+        zh: '🏰 **关于 NIGHTGATE STUDIOS**\n24 种语言、**EtherWrath**、**TempVoice**、工单与 `/help`。',
+        it: '🏰 **Info su NIGHTGATE STUDIOS**\n24 lingue, **EtherWrath**, **TempVoice**, ticket e `/help`.',
+        nl: '🏰 **Over NIGHTGATE STUDIOS**\n24 talen, **EtherWrath**, **TempVoice**, tickets en `/help`.',
+        pl: '🏰 **O NIGHTGATE STUDIOS**\n24 języki, **EtherWrath**, **TempVoice**, bilety i `/help`.',
+        hi: '🏰 **NIGHTGATE STUDIOS के बारे में**\n24 भाषाएँ, **EtherWrath**, **TempVoice**, टिकट और `/help`।',
+        id: '🏰 **Tentang NIGHTGATE STUDIOS**\n24 bahasa, **EtherWrath**, **TempVoice**, tiket & `/help`.',
+        sv: '🏰 **Om NIGHTGATE STUDIOS**\n24 språk, **EtherWrath**, **TempVoice**, tickets och `/help`.',
+        el: '🏰 **Σχετικά με το NIGHTGATE STUDIOS**\n24 γλώσσες, **EtherWrath**, **TempVoice**, tickets και `/help`.',
+        uk: '🏰 **Про NIGHTGATE STUDIOS**\n24 мови, **EtherWrath**, **TempVoice**, тікети та `/help`.'
+      };
+      const rolesTexts = {
+        ar: '🏅 **دليل الرتب — NIGHTGATE STUDIOS**\n👑 Founder • 🤝 Co-Founder • 📋 Studio Manager • 🛡️ Admin • 🔨 Moderator • 💻 Developer • 🎨 Artist • 🎮 Playtester (للـ Boosters) • ⭐ VIP • ⚔️ EtherWrath Player • 👤 Member • 🤖 Bots',
+        es: '🏅 **Guía de Roles**\nFounder • Co-Founder • Studio Manager • Admin • Moderator • Developer • Artist • Playtester (Boosters) • VIP • EtherWrath Player • Member • Bots',
+        fr: '🏅 **Guide des Rôles**\nFounder • Co-Founder • Studio Manager • Admin • Moderator • Developer • Artist • Playtester (Boosters) • VIP • EtherWrath Player • Member • Bots',
+        de: '🏅 **Rollenübersicht**\nFounder • Co-Founder • Studio Manager • Admin • Moderator • Developer • Artist • Playtester (Boosters) • VIP • EtherWrath Player • Member • Bots',
+        tr: '🏅 **Rol Rehberi**\nFounder • Co-Founder • Studio Manager • Admin • Moderator • Developer • Artist • Playtester (Boosters) • VIP • EtherWrath Player • Member • Bots',
+        ja: '🏅 **ロールガイド**\nFounder • Co-Founder • Studio Manager • Admin • Moderator • Developer • Artist • Playtester (Boosters) • VIP • EtherWrath Player • Member • Bots',
+      };
+      const map = isAbout ? aboutTexts : rolesTexts;
+      return interaction.reply({
+        content: map[lang] || (isAbout ? aboutTexts.es : '🏅 **Roles Guide**\nFounder • Co-Founder • Studio Manager • Admin • Moderator • Developer • Artist • Playtester (Boosters) • VIP • EtherWrath Player • Member • Bots'),
+        flags: MessageFlags.Ephemeral
+      });
+    }
+
     if (interaction.isStringSelectMenu() && interaction.customId === 'tv_lang') {
       const lang = interaction.values[0];
       const tvText = {
