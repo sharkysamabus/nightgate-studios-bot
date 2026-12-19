@@ -106,7 +106,10 @@ module.exports = {
           { name: '🇬🇷 Ελληνικά', value: 'el' },
           { name: '🇺🇦 Українська', value: 'uk' },
           { name: '🇻🇳 Tiếng Việt', value: 'vi' },
-          { name: '🇹🇭 ไทย', value: 'th' }
+          { name: '🇹🇭 ไทย', value: 'th' },
+          { name: '🇵🇭 Tagalog', value: 'tl' },
+          { name: '🇲🇾 Melayu', value: 'ms' },
+          { name: '🇮🇷 فارسی', value: 'fa' }
         )
     ),
   async execute(interaction) {

@@ -20,6 +20,9 @@ const helpStrings = {
   uk: { title: '📖 NIGHTGATE STUDIOS — Допомога', desc: 'Натисніть категорію нижче, щоб переглянути команди!', util: '🛠️ Утиліти (8)', mod: '🔨 Модерація (7)', admin: '👑 Адмін (3)' },
   vi: { title: '📖 NIGHTGATE STUDIOS — Trợ giúp', desc: 'Nhấn vào danh mục bên dưới để xem tất cả lệnh!', util: '🛠️ Tiện ích (8)', mod: '🔨 Quản lý (7)', admin: '👑 Admin (3)' },
   th: { title: '📖 NIGHTGATE STUDIOS — ช่วยเหลือ', desc: 'คลิกหมวดหมู่ด้านล่างเพื่อดูคำสั่งทั้งหมด!', util: '🛠️ ทั่วไป (8)', mod: '🔨 ดูแล (7)', admin: '👑 แอดมิน (3)' },
+  tl: { title: '📖 NIGHTGATE STUDIOS — Tulong', desc: 'I-click ang kategorya sa ibaba para makita ang lahat ng command!', util: '🛠️ Utility (8)', mod: '🔨 Moderation (7)', admin: '👑 Admin (3)' },
+  ms: { title: '📖 NIGHTGATE STUDIOS — Bantuan', desc: 'Klik kategori di bawah untuk melihat semua arahan!', util: '🛠️ Utiliti (8)', mod: '🔨 Moderasi (7)', admin: '👑 Admin (3)' },
+  fa: { title: '📖 NIGHTGATE STUDIOS — مرکز راهنما', desc: 'برای مشاهده همه دستورها روی یکی از بخش‌های زیر کلیک کنید.', util: '🛠️ عمومی (8)', mod: '🔨 مدیریت (7)', admin: '👑 ادمین (3)' },
 };
 
 function getHelpLocale(discordLocale) {
