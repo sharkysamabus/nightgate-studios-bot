@@ -228,7 +228,7 @@ module.exports = {
     if (interaction.isStringSelectMenu() && interaction.customId === 'ticket_lang') {
       const lang = interaction.values[0];
       const ticketText = {
-        ar: '🎫 **الدعم الفني — NIGHTGATE STUDIOS**\nهل تحتاج مساعدة أو تريد الإبلاغ عن مشكلة أو التواصل مع الفريق؟ اضغط على زر **Open Ticket** لفتح تذكرة خاصة.',
+        ar: '🎫 **الدعم الفني**\nهل تحتاج مساعدة أو تريد التواصل مع الفريق؟ اضغط على زر فتح التذكرة بالأعلى',
         es: '🎫 **Soporte — NIGHTGATE STUDIOS**\n¿Necesitas ayuda o quieres contactar al equipo? Haz clic en **Open Ticket** para abrir un ticket privado.',
         fr: '🎫 **Support — NIGHTGATE STUDIOS**\nBesoin d’aide ou de contacter l’équipe ? Cliquez sur **Open Ticket** pour ouvrir un ticket privé.',
         de: '🎫 **Support — NIGHTGATE STUDIOS**\nBrauchst du Hilfe? Klicke auf **Open Ticket**, um ein privates Support-Ticket zu öffnen.',
