@@ -45,34 +45,37 @@ const categories = {
 const categoriesAr = {
   help_utility: {
     title: '🛠️ الأوامر العامة',
-    description:
-      '**/ping** — فحص سرعة استجابة البوت\n' +
-      '**/studio** — عرض معلومات عن استديو NIGHTGATE STUDIOS\n' +
-      '**/roadmap** — عرض مراحل تطوير لعبة EtherWrath\n' +
-      '**/faq** — الأسئلة الشائعة\n' +
-      '**/serverinfo** — عرض إحصائيات السيرفر\n' +
-      '**/userinfo** — عرض تفاصيل أي عضو\n' +
-      '**/rank** — عرض المستوى والنقاط (XP)\n' +
-      '**/leaderboard** — أكثر 10 أعضاء تفاعلاً\n' +
-      '**/help** — فتح قائمة المساعدة',
+    fields: [
+      { name: '/ping', value: 'فحص سرعة استجابة البوت', inline: true },
+      { name: '/studio', value: 'عرض معلومات عن الاستديو', inline: true },
+      { name: '/roadmap', value: 'عرض مراحل تطوير اللعبة', inline: true },
+      { name: '/faq', value: 'الأسئلة الشائعة', inline: true },
+      { name: '/serverinfo', value: 'عرض إحصائيات السيرفر', inline: true },
+      { name: '/userinfo', value: 'عرض تفاصيل أي عضو', inline: true },
+      { name: '/rank', value: 'عرض المستوى والنقاط', inline: true },
+      { name: '/leaderboard', value: 'أكثر 10 أعضاء تفاعلاً', inline: true },
+      { name: '/help', value: 'فتح قائمة المساعدة', inline: true },
+    ],
   },
   help_moderation: {
     title: '🔨 أوامر الإشراف',
-    description:
-      '**/clear** — مسح عدد من الرسائل (1–100)\n' +
-      '**/timeout** — إسكات عضو لمدة محددة بالدقائق\n' +
-      '**/kick** — طرد عضو مع التسجيل في اللوق\n' +
-      '**/ban** — حظر عضو من السيرفر\n' +
-      '**/lock** — قفل الروم الحالي\n' +
-      '**/unlock** — فتح الروم الحالي\n' +
-      '**/slowmode** — تحديد وقت الانتظار بين الرسائل',
+    fields: [
+      { name: '/clear', value: 'مسح عدد من الرسائل', inline: true },
+      { name: '/timeout', value: 'إسكات عضو مؤقتاً', inline: true },
+      { name: '/kick', value: 'طرد عضو من السيرفر', inline: true },
+      { name: '/ban', value: 'حظر عضو من السيرفر', inline: true },
+      { name: '/lock', value: 'قفل الروم الحالي', inline: true },
+      { name: '/unlock', value: 'فتح الروم الحالي', inline: true },
+      { name: '/slowmode', value: 'تحديد وقت الانتظار بين الرسائل', inline: true },
+    ],
   },
   help_admin: {
     title: '👑 أوامر الإدارة والمجتمع',
-    description:
-      '**/announce** — إرسال إعلان احترافي داخل بطاقة\n' +
-      '**/poll** — إنشاء تصويت تفاعلي\n' +
-      '**/giveaway** — بدء سحب تفاعلي بزر انضمام',
+    fields: [
+      { name: '/announce', value: 'إرسال إعلان احترافي داخل بطاقة', inline: true },
+      { name: '/poll', value: 'إنشاء تصويت تفاعلي', inline: true },
+      { name: '/giveaway', value: 'بدء سحب تفاعلي بزر انضمام', inline: true },
+    ],
   },
 };
 
@@ -134,8 +137,12 @@ module.exports = {
       const updated = new EmbedBuilder()
         .setColor(0x5865f2)
         .setTitle(cat.title)
-        .setDescription(cat.description)
         .setFooter({ text: 'NIGHTGATE STUDIOS Bot' });
+      if (cat.fields) {
+        updated.addFields(cat.fields);
+      } else {
+        updated.setDescription(cat.description);
+      }
       await i.update({ embeds: [updated], components: [row] });
     });
   },
