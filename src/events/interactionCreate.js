@@ -76,6 +76,33 @@ module.exports = {
       });
     }
 
+    if (interaction.isStringSelectMenu() && interaction.customId === 'tv_lang') {
+      const lang = interaction.values[0];
+      const tvText = {
+        ar: '🎛️ **لوحة تحكم الرومات الصوتية — TempVoice**\nادخل إلى **➕・Join to Create** لإنشاء رومك الصوتي الخاص تلقائياً.\n🔒 **Lock:** قفل الروم\n🔓 **Unlock:** فتح الروم\n✏️ **Rename:** تغيير الاسم\n👥 **Limit:** تحديد العدد (0-99)\n👑 **Claim:** استلام الملكية إذا غادر صاحب الروم',
+        es: '🎛️ **Panel TempVoice**\nEntra a **➕・Join to Create** para crear tu sala de voz privada.\n🔒 Lock | 🔓 Unlock | ✏️ Rename | 👥 Limit | 👑 Claim',
+        fr: '🎛️ **Panneau TempVoice**\nRejoignez **➕・Join to Create** pour créer votre salon vocal privé.\n🔒 Lock | 🔓 Unlock | ✏️ Rename | 👥 Limit | 👑 Claim',
+        de: '🎛️ **TempVoice-Steuerung**\nBetritt **➕・Join to Create** für deinen eigenen Sprachkanal.\n🔒 Lock | 🔓 Unlock | ✏️ Rename | 👥 Limit | 👑 Claim',
+        tr: '🎛️ **TempVoice Kontrol Paneli**\nÖzel ses odanızı oluşturmak için **➕・Join to Create** kanalına katılın.\n🔒 Lock | 🔓 Unlock | ✏️ Rename | 👥 Limit | 👑 Claim',
+        ja: '🎛️ **TempVoice コントロールパネル**\n**➕・Join to Create** に入ると専用のボイスチャンネルが作成されます。\n🔒 Lock | 🔓 Unlock | ✏️ Rename | 👥 Limit | 👑 Claim',
+        pt: '🎛️ **Painel TempVoice**\nEntre em **➕・Join to Create** para criar sua sala de voz privada.\n🔒 Lock | 🔓 Unlock | ✏️ Rename | 👥 Limit | 👑 Claim',
+        ru: '🎛️ **Панель TempVoice**\nЗайдите в **➕・Join to Create**, чтобы создать свой голосовой канал.\n🔒 Lock | 🔓 Unlock | ✏️ Rename | 👥 Limit | 👑 Claim',
+        ko: '🎛️ **TempVoice 제어판**\n**➕・Join to Create**에 입장하면 나만의 음성 채널이 생성됩니다.\n🔒 Lock | 🔓 Unlock | ✏️ Rename | 👥 Limit | 👑 Claim',
+        zh: '🎛️ **TempVoice 控制面板**\n加入 **➕・Join to Create** 即可自动创建专属语音频道。\n🔒 Lock | 🔓 Unlock | ✏️ Rename | 👥 Limit | 👑 Claim',
+        it: '🎛️ **Pannello TempVoice**\nEntra in **➕・Join to Create** per creare il tuo canale vocale privato.\n🔒 Lock | 🔓 Unlock | ✏️ Rename | 👥 Limit | 👑 Claim',
+        nl: '🎛️ **TempVoice Paneel**\nGa naar **➕・Join to Create** om je eigen spraakkanaal te maken.\n🔒 Lock | 🔓 Unlock | ✏️ Rename | 👥 Limit | 👑 Claim',
+        pl: '🎛️ **Panel TempVoice**\nWejdź do **➕・Join to Create**, aby utworzyć prywatny kanał głosowy.\n🔒 Lock | 🔓 Unlock | ✏️ Rename | 👥 Limit | 👑 Claim',
+        hi: '🎛️ **TempVoice कंट्रोल पैनल**\nअपना निजी वॉइस चैनल बनाने के लिए **➕・Join to Create** से जुड़ें।\n🔒 Lock | 🔓 Unlock | ✏️ Rename | 👥 Limit | 👑 Claim',
+        id: '🎛️ **Panel TempVoice**\nMasuk ke **➕・Join to Create** untuk membuat ruang suara pribadimu.\n🔒 Lock | 🔓 Unlock | ✏️ Rename | 👥 Limit | 👑 Claim',
+        sv: '🎛️ **TempVoice-panel**\nGå med i **➕・Join to Create** för att skapa ditt eget röstkanal.\n🔒 Lock | 🔓 Unlock | ✏️ Rename | 👥 Limit | 👑 Claim',
+        el: '🎛️ **Πίνακας TempVoice**\nΜπείτε στο **➕・Join to Create** για να δημιουργήσετε το δικό σας κανάλι.\n🔒 Lock | 🔓 Unlock | ✏️ Rename | 👥 Limit | 👑 Claim',
+        uk: '🎛️ **Панель TempVoice**\nЗайдіть у **➕・Join to Create**, щоб створити власний голосовий канал.\n🔒 Lock | 🔓 Unlock | ✏️ Rename | 👥 Limit | 👑 Claim'
+      };
+      const text = tvText[lang];
+      if (!text) return;
+      return interaction.reply({ content: text, flags: MessageFlags.Ephemeral });
+    }
+
     if (interaction.isStringSelectMenu() && interaction.customId === 'roles_lang') {
       const lang = interaction.values[0];
       const rolesText = {
