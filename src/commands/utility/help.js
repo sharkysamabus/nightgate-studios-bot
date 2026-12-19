@@ -42,6 +42,40 @@ const categories = {
   },
 };
 
+const categoriesAr = {
+  help_utility: {
+    title: '🛠️ الأوامر العامة',
+    description:
+      '**/ping** — فحص سرعة استجابة البوت\n' +
+      '**/studio** — عرض معلومات عن استديو NIGHTGATE STUDIOS\n' +
+      '**/roadmap** — عرض مراحل تطوير لعبة EtherWrath\n' +
+      '**/faq** — الأسئلة الشائعة\n' +
+      '**/serverinfo** — عرض إحصائيات السيرفر\n' +
+      '**/userinfo** — عرض تفاصيل أي عضو\n' +
+      '**/rank** — عرض المستوى والنقاط (XP)\n' +
+      '**/leaderboard** — أكثر 10 أعضاء تفاعلاً\n' +
+      '**/help** — فتح قائمة المساعدة',
+  },
+  help_moderation: {
+    title: '🔨 أوامر الإشراف',
+    description:
+      '**/clear** — مسح عدد من الرسائل (1–100)\n' +
+      '**/timeout** — إسكات عضو لمدة محددة بالدقائق\n' +
+      '**/kick** — طرد عضو مع التسجيل في اللوق\n' +
+      '**/ban** — حظر عضو من السيرفر\n' +
+      '**/lock** — قفل الروم الحالي\n' +
+      '**/unlock** — فتح الروم الحالي\n' +
+      '**/slowmode** — تحديد وقت الانتظار بين الرسائل',
+  },
+  help_admin: {
+    title: '👑 أوامر الإدارة والمجتمع',
+    description:
+      '**/announce** — إرسال إعلان احترافي داخل بطاقة\n' +
+      '**/poll** — إنشاء تصويت تفاعلي\n' +
+      '**/giveaway** — بدء سحب تفاعلي بزر انضمام',
+  },
+};
+
 module.exports = {
   data: new SlashCommandBuilder()
     .setName('help')
@@ -92,8 +126,10 @@ module.exports = {
     const msg = await interaction.reply({ embeds: [embed], components: [row], flags: MessageFlags.Ephemeral, fetchReply: true });
     const collector = msg.createMessageComponentCollector({ time: 60_000 });
 
+    const isAr = (chosenLang || '').toLowerCase().startsWith('ar');
+    const activeCats = isAr ? categoriesAr : categories;
     collector.on('collect', async (i) => {
-      const cat = categories[i.customId];
+      const cat = activeCats[i.customId];
       if (!cat) return;
       const updated = new EmbedBuilder()
         .setColor(0x5865f2)
