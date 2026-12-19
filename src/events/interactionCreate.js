@@ -78,60 +78,90 @@ module.exports = {
 
     if (interaction.isStringSelectMenu() && interaction.customId === 'boosters_lang') {
       const lang = interaction.values[0];
+      const ch = (k) => { const f = interaction.guild.channels.cache.find((c) => c.name.includes(k)); return f ? `<#${f.id}>` : `#${k}`; };
+      const rl = (k) => { const f = interaction.guild.roles.cache.find((r) => r.name.includes(k)); return f ? `<@&${f.id}>` : k; };
+
+      if (lang === 'ar') {
+        const embed = new EmbedBuilder()
+          .setColor(0xf47fff)
+          .setTitle('💎 مزايا داعمي السيرفر')
+          .setDescription('شكراً لدعمكم الذي يساعدنا على تطوير مجتمعنا وألعابنا')
+          .addFields(
+            { name: '✨ رتبة وشارة مميزة', value: 'تظهر باسمك المميز وشارة الداعمين في قائمة الأعضاء' },
+            { name: '⚔️ أولوية تجربة الألعاب', value: `التقديم الحصري لرتبة ${rl('Playtester')}` },
+            { name: '🎨 صلاحيات الوسائط', value: `إرسال الصور والملصقات والإيموجي في ${ch('showcase')}` },
+            { name: '💡 أولوية الاقتراحات', value: `مراجعة سريعة لأفكارك في ${ch('suggestions')}` }
+          )
+          .setFooter({ text: 'NIGHTGATE STUDIOS • Boosters Exclusive' });
+        const row = new ActionRowBuilder().addComponents(
+          new ButtonBuilder().setCustomId('apply_playtester').setLabel('🎮 تقديم طلب').setStyle(ButtonStyle.Success)
+        );
+        return interaction.reply({ embeds: [embed], components: [row], flags: MessageFlags.Ephemeral });
+      }
+
       const textMap = {
-        ar: '💎 **مزايا داعمي السيرفر — NIGHTGATE STUDIOS**\nشكراً لدعمكم! يحصل البوسترز على:\n• شارة ورتبة مميزة\n• أولوية التقديم لرتبة **Playtester** الحصرية لتجربة **EtherWrath**\n• صلاحيات الصور والملفات والإيموجي والستيكرز الخارجية\n• أولوية في مراجعة الاقتراحات والأفكار',
-        es: '💎 **Beneficios para Boosters**\nRol exclusivo, acceso anticipado al Playtest de **EtherWrath**, permisos multimedia y prioridad en sugerencias.',
-        fr: '💎 **Avantages Boosters**\nRôle exclusif, accès anticipé au Playtest d’**EtherWrath**, permissions médias et priorité des suggestions.',
-        de: '💎 **Booster-Vorteile**\nExklusive Rolle, früher Zugang zum **EtherWrath**-Playtest, Medienrechte und Priorität bei Vorschlägen.',
-        tr: '💎 **Booster Avantajları**\nÖzel rol, **EtherWrath** Playtest önceliği, medya izinleri ve öneri önceliği.',
-        ja: '💎 **ブースター特典**\n専用ロール、**EtherWrath** プレイテスト優先応募、メディア権限、提案優先。',
-        pt: '💎 **Vantagens para Boosters**\nCargo exclusivo, acesso antecipado ao Playtest de **EtherWrath**, permissões de mídia e prioridade.',
-        ru: '💎 **Бонусы для бустеров**\nОсобая роль, ранний доступ к плейтесту **EtherWrath**, медиа-права и приоритет идей.',
-        ko: '💎 **부스터 혜택**\n전용 역할, **EtherWrath** 플레이테스트 우선 신청, 미디어 권한 및 제안 우선권.',
-        zh: '💎 **加成者福利**\n专属身份组、**EtherWrath** 测试优先申请、媒体权限和建议优先审核。',
+        es: `💎 **Beneficios para Boosters**\nRol exclusivo, acceso a ${rl('Playtester')}, permisos multimedia en ${ch('showcase')} y prioridad en ${ch('suggestions')}`,
+        fr: `💎 **Avantages Boosters**\nRôle exclusif, accès à ${rl('Playtester')}, médias dans ${ch('showcase')} et priorité dans ${ch('suggestions')}`,
+        de: `💎 **Booster-Vorteile**\nExklusive Rolle, Zugang zu ${rl('Playtester')}, Medien in ${ch('showcase')} und Priorität in ${ch('suggestions')}`,
+        tr: `💎 **Booster Avantajları**\nÖzel rol, ${rl('Playtester')} başvurusu, ${ch('showcase')} medya izni ve ${ch('suggestions')} önceliği`,
+        ja: `💎 **ブースター特典**\n専用ロール、${rl('Playtester')} 応募、${ch('showcase')} メディア権限、${ch('suggestions')} 優先`,
       };
-      return interaction.reply({
-        content: textMap[lang] || '💎 **Booster Perks**\nExclusive role & badge, **EtherWrath** Playtester application access (Boosters Only), media/emoji/sticker perks, and priority feedback!',
-        flags: MessageFlags.Ephemeral,
-      });
+      const embed = new EmbedBuilder()
+        .setColor(0xf47fff)
+        .setDescription(textMap[lang] || `💎 **Booster Perks**\nExclusive role & badge, ${rl('Playtester')} access, media perks in ${ch('showcase')}, and priority in ${ch('suggestions')}`)
+        .setFooter({ text: 'NIGHTGATE STUDIOS • Boosters Exclusive' });
+      const row = new ActionRowBuilder().addComponents(
+        new ButtonBuilder().setCustomId('apply_playtester').setLabel('🎮 Apply for Playtester').setStyle(ButtonStyle.Success)
+      );
+      return interaction.reply({ embeds: [embed], components: [row], flags: MessageFlags.Ephemeral });
     }
 
     if (interaction.isStringSelectMenu() && (interaction.customId === 'about_lang' || interaction.customId === 'rolesinfo_lang')) {
       const lang = interaction.values[0];
       const isAbout = interaction.customId === 'about_lang';
-      const aboutTexts = {
-        ar: '🏰 **حول NIGHTGATE STUDIOS**\nأهلاً بكم في السيرفر الرسمي لاستديو **NIGHTGATE STUDIOS**!\n• **24 لغة** في **Channels & Roles**\n• **EtherWrath:** أخبار، نقاش، منتديات أفكار وبلاغات\n• **TempVoice:** ادخل **➕・Join to Create**\n• **الدعم:** `#🎫・support-tickets`\n• **الأوامر:** `/help`',
-        es: '🏰 **Sobre NIGHTGATE STUDIOS**\n24 idiomas, **EtherWrath**, **TempVoice**, soporte por tickets y `/help`.',
-        fr: '🏰 **À propos de NIGHTGATE STUDIOS**\n24 langues, **EtherWrath**, **TempVoice**, tickets et `/help`.',
-        de: '🏰 **Über NIGHTGATE STUDIOS**\n24 Sprachen, **EtherWrath**, **TempVoice**, Tickets und `/help`.',
-        tr: '🏰 **NIGHTGATE STUDIOS Hakkında**\n24 dil, **EtherWrath**, **TempVoice**, ticket desteği ve `/help`.',
-        ja: '🏰 **NIGHTGATE STUDIOS について**\n24言語、**EtherWrath**、**TempVoice**、チケット、`/help`。',
-        pt: '🏰 **Sobre NIGHTGATE STUDIOS**\n24 idiomas, **EtherWrath**, **TempVoice**, tickets e `/help`.',
-        ru: '🏰 **О NIGHTGATE STUDIOS**\n24 языка, **EtherWrath**, **TempVoice**, тикеты и `/help`.',
-        ko: '🏰 **NIGHTGATE STUDIOS 소개**\n24개 언어, **EtherWrath**, **TempVoice**, 티켓 및 `/help`.',
-        zh: '🏰 **关于 NIGHTGATE STUDIOS**\n24 种语言、**EtherWrath**、**TempVoice**、工单与 `/help`。',
-        it: '🏰 **Info su NIGHTGATE STUDIOS**\n24 lingue, **EtherWrath**, **TempVoice**, ticket e `/help`.',
-        nl: '🏰 **Over NIGHTGATE STUDIOS**\n24 talen, **EtherWrath**, **TempVoice**, tickets en `/help`.',
-        pl: '🏰 **O NIGHTGATE STUDIOS**\n24 języki, **EtherWrath**, **TempVoice**, bilety i `/help`.',
-        hi: '🏰 **NIGHTGATE STUDIOS के बारे में**\n24 भाषाएँ, **EtherWrath**, **TempVoice**, टिकट और `/help`।',
-        id: '🏰 **Tentang NIGHTGATE STUDIOS**\n24 bahasa, **EtherWrath**, **TempVoice**, tiket & `/help`.',
-        sv: '🏰 **Om NIGHTGATE STUDIOS**\n24 språk, **EtherWrath**, **TempVoice**, tickets och `/help`.',
-        el: '🏰 **Σχετικά με το NIGHTGATE STUDIOS**\n24 γλώσσες, **EtherWrath**, **TempVoice**, tickets και `/help`.',
-        uk: '🏰 **Про NIGHTGATE STUDIOS**\n24 мови, **EtherWrath**, **TempVoice**, тікети та `/help`.'
-      };
-      const rolesTexts = {
-        ar: '🏅 **دليل الرتب — NIGHTGATE STUDIOS**\n👑 Founder • 🤝 Co-Founder • 📋 Studio Manager • 🛡️ Admin • 🔨 Moderator • 💻 Developer • 🎨 Artist • 🎮 Playtester (للـ Boosters) • ⭐ VIP • ⚔️ EtherWrath Player • 👤 Member • 🤖 Bots',
-        es: '🏅 **Guía de Roles**\nFounder • Co-Founder • Studio Manager • Admin • Moderator • Developer • Artist • Playtester (Boosters) • VIP • EtherWrath Player • Member • Bots',
-        fr: '🏅 **Guide des Rôles**\nFounder • Co-Founder • Studio Manager • Admin • Moderator • Developer • Artist • Playtester (Boosters) • VIP • EtherWrath Player • Member • Bots',
-        de: '🏅 **Rollenübersicht**\nFounder • Co-Founder • Studio Manager • Admin • Moderator • Developer • Artist • Playtester (Boosters) • VIP • EtherWrath Player • Member • Bots',
-        tr: '🏅 **Rol Rehberi**\nFounder • Co-Founder • Studio Manager • Admin • Moderator • Developer • Artist • Playtester (Boosters) • VIP • EtherWrath Player • Member • Bots',
-        ja: '🏅 **ロールガイド**\nFounder • Co-Founder • Studio Manager • Admin • Moderator • Developer • Artist • Playtester (Boosters) • VIP • EtherWrath Player • Member • Bots',
-      };
-      const map = isAbout ? aboutTexts : rolesTexts;
-      return interaction.reply({
-        content: map[lang] || (isAbout ? aboutTexts.es : '🏅 **Roles Guide**\nFounder • Co-Founder • Studio Manager • Admin • Moderator • Developer • Artist • Playtester (Boosters) • VIP • EtherWrath Player • Member • Bots'),
-        flags: MessageFlags.Ephemeral
-      });
+      const ch = (k) => { const f = interaction.guild.channels.cache.find((c) => c.name.includes(k)); return f ? `<#${f.id}>` : `#${k}`; };
+      const rl = (k) => { const f = interaction.guild.roles.cache.find((r) => r.name.includes(k)); return f ? `<@&${f.id}>` : k; };
+
+      if (isAbout && lang === 'ar') {
+        const embed = new EmbedBuilder()
+          .setColor(0xf5a623)
+          .setTitle('🏰 حول استديو نايت جيت')
+          .setDescription('أهلاً بكم في السيرفر الرسمي للاستديو\nاستخدم الروابط بالأسفل للتنقل في السيرفر')
+          .addFields(
+            { name: '📌 المعلومات', value: `${ch('announcements')}\n${ch('rules')}\n${ch('welcome')}\n${ch('roles')}\n${ch('roles-info')}` },
+            { name: '⚔️ غضب الأثير', value: `${ch('etherwrath-news')} • ${ch('etherwrath-chat')}\n${ch('etherwrath-ideas')} • ${ch('etherwrath-bugs')}` },
+            { name: '🎮 الاستديو والدعم', value: `${ch('dev-updates')}\n${ch('bug-reports')}\n${ch('support-tickets')}` },
+            { name: '💬 المجتمع والصوتيات', value: `${ch('general-chat')} • ${ch('showcase')} • ${ch('suggestions')}\n${ch('bot-commands')} • ${ch('boosters')} • ${ch('voice-control')}` }
+          )
+          .setFooter({ text: 'NIGHTGATE STUDIOS • Server Directory' });
+        return interaction.reply({ embeds: [embed], flags: MessageFlags.Ephemeral });
+      }
+
+      if (!isAbout && lang === 'ar') {
+        const embed = new EmbedBuilder()
+          .setColor(0x5865f2)
+          .setTitle('🏅 دليل الرتب والمزايا')
+          .addFields(
+            { name: '👑 القيادة', value: `${rl('Founder')}\n${rl('Co-Founder')}\n${rl('Studio Manager')}` },
+            { name: '🛡️ الإدارة والإشراف', value: `${rl('Admin')}\n${rl('Moderator')}` },
+            { name: '💻 فريق التطوير', value: `${rl('Developer')}\n${rl('Artist')}` },
+            { name: '⭐ الداعمون والمميزون', value: `${rl('Playtester')}\n${rl('VIP')}` },
+            { name: '🌐 المجتمع والنظام', value: `${rl('EtherWrath')}\n${rl('Member')}\n${rl('Bots')}` }
+          )
+          .setFooter({ text: 'NIGHTGATE STUDIOS • Roles Guide' });
+        return interaction.reply({ embeds: [embed], flags: MessageFlags.Ephemeral });
+      }
+
+      const embed = new EmbedBuilder()
+        .setColor(isAbout ? 0xf5a623 : 0x5865f2)
+        .setTitle(isAbout ? '🏰 NIGHTGATE STUDIOS' : '🏅 Roles Guide')
+        .setDescription(
+          isAbout
+            ? `${ch('announcements')} • ${ch('rules')} • ${ch('roles-info')}\n${ch('general-chat')} • ${ch('showcase')} • ${ch('suggestions')}\n${ch('support-tickets')} • ${ch('boosters')} • ${ch('voice-control')}`
+            : `${rl('Founder')} • ${rl('Co-Founder')} • ${rl('Studio Manager')}\n${rl('Admin')} • ${rl('Moderator')} • ${rl('Developer')} • ${rl('Artist')}\n${rl('Playtester')} • ${rl('VIP')} • ${rl('EtherWrath')} • ${rl('Member')} • ${rl('Bots')}`
+        )
+        .setFooter({ text: 'NIGHTGATE STUDIOS' });
+      return interaction.reply({ embeds: [embed], flags: MessageFlags.Ephemeral });
     }
 
     if (interaction.isStringSelectMenu() && interaction.customId === 'tv_lang') {
