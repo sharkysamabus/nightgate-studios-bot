@@ -45,9 +45,38 @@ const categories = {
 module.exports = {
   data: new SlashCommandBuilder()
     .setName('help')
-    .setDescription('Browse all NIGHTGATE STUDIOS bot commands'),
+    .setDescription('Browse all NIGHTGATE STUDIOS bot commands')
+    .addStringOption((opt) =>
+      opt
+        .setName('language')
+        .setDescription('Choose language (defaults to your Discord language)')
+        .addChoices(
+          { name: '🇬🇧 English', value: 'en' },
+          { name: '🇸🇦 العربية (Arabic)', value: 'ar' },
+          { name: '🇪🇸 Español', value: 'es' },
+          { name: '🇫🇷 Français', value: 'fr' },
+          { name: '🇩🇪 Deutsch', value: 'de' },
+          { name: '🇹🇷 Türkçe', value: 'tr' },
+          { name: '🇯🇵 日本語', value: 'ja' },
+          { name: '🇵🇹 Português', value: 'pt' },
+          { name: '🇷🇺 Русский', value: 'ru' },
+          { name: '🇰🇷 한국어', value: 'ko' },
+          { name: '🇨🇳 中文', value: 'zh' },
+          { name: '🇮🇹 Italiano', value: 'it' },
+          { name: '🇳🇱 Nederlands', value: 'nl' },
+          { name: '🇵🇱 Polski', value: 'pl' },
+          { name: '🇮🇳 हिन्दी', value: 'hi' },
+          { name: '🇮🇩 Indonesia', value: 'id' },
+          { name: '🇸🇪 Svenska', value: 'sv' },
+          { name: '🇬🇷 Ελληνικά', value: 'el' },
+          { name: '🇺🇦 Українська', value: 'uk' },
+          { name: '🇻🇳 Tiếng Việt', value: 'vi' },
+          { name: '🇹🇭 ไทย', value: 'th' }
+        )
+    ),
   async execute(interaction) {
-    const t = getHelpLocale(interaction.locale);
+    const chosenLang = interaction.options.getString('language') || interaction.locale;
+    const t = getHelpLocale(chosenLang);
     const embed = new EmbedBuilder()
       .setColor(0xf5a623)
       .setTitle(t.title)
