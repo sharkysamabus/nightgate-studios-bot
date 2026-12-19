@@ -6,6 +6,7 @@ const {
   ButtonStyle,
   MessageFlags,
 } = require('discord.js');
+const { getHelpLocale } = require('../../utils/i18n');
 
 const categories = {
   help_utility: {
@@ -46,16 +47,17 @@ module.exports = {
     .setName('help')
     .setDescription('Browse all NIGHTGATE STUDIOS bot commands'),
   async execute(interaction) {
+    const t = getHelpLocale(interaction.locale);
     const embed = new EmbedBuilder()
       .setColor(0xf5a623)
-      .setTitle('📖 NIGHTGATE STUDIOS — Help Center')
-      .setDescription('Click a category below to view all available commands!\n*(Tip: Right-click any message → **Apps → Report Message** to alert staff!)*')
+      .setTitle(t.title)
+      .setDescription(`${t.desc}\n*(Right-click any message → **Apps → Report Message**)*`)
       .setFooter({ text: 'NIGHTGATE STUDIOS Bot' });
 
     const row = new ActionRowBuilder().addComponents(
-      new ButtonBuilder().setCustomId('help_utility').setLabel('🛠️ Utility (9)').setStyle(ButtonStyle.Primary),
-      new ButtonBuilder().setCustomId('help_moderation').setLabel('🔨 Moderation (7)').setStyle(ButtonStyle.Secondary),
-      new ButtonBuilder().setCustomId('help_admin').setLabel('👑 Admin (3)').setStyle(ButtonStyle.Success)
+      new ButtonBuilder().setCustomId('help_utility').setLabel(t.util).setStyle(ButtonStyle.Primary),
+      new ButtonBuilder().setCustomId('help_moderation').setLabel(t.mod).setStyle(ButtonStyle.Secondary),
+      new ButtonBuilder().setCustomId('help_admin').setLabel(t.admin).setStyle(ButtonStyle.Success)
     );
 
     const msg = await interaction.reply({ embeds: [embed], components: [row], flags: MessageFlags.Ephemeral, fetchReply: true });
