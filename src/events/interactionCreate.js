@@ -1,8 +1,371 @@
-const { Events, MessageFlags } = require('discord.js');
+const {
+  Events,
+  MessageFlags,
+  ChannelType,
+  PermissionFlagsBits,
+  EmbedBuilder,
+  ActionRowBuilder,
+  ButtonBuilder,
+  ButtonStyle,
+} = require('discord.js');
 
 module.exports = {
   name: Events.InteractionCreate,
   async execute(interaction) {
+    if (interaction.isStringSelectMenu() && interaction.customId === 'general_lang') {
+      const lang = interaction.values[0];
+      const genText = {
+        ar: '💬 **أهلاً بكم في الشات العام — NIGHTGATE STUDIOS**\nمرحباً بكم في ساحة النقاش الرئيسية للاستديو! شاركوا الحديث عن الألعاب وتعرفوا على المجتمع.',
+        es: '💬 **Bienvenidos al Chat General — NIGHTGATE STUDIOS**\n¡Bienvenidos al punto de encuentro principal! Habla de juegos y conoce a la comunidad.',
+        fr: '💬 **Bienvenue dans le Chat Général — NIGHTGATE STUDIOS**\nBienvenue dans le salon principal ! Discutez de jeux et rencontrez la communauté.',
+        de: '💬 **Willkommen im Allgemeinen Chat — NIGHTGATE STUDIOS**\nWillkommen im Haupttreffpunkt! Tauscht euch über Spiele aus und lernt die Community kennen.',
+        tr: '💬 **Genel Sohbete Hoş Geldiniz — NIGHTGATE STUDIOS**\nStüdyonun ana buluşma noktasına hoş geldiniz! Oyunlar hakkında sohbet edin.',
+        ja: '💬 **ジェネラルチャットへようこそ — NIGHTGATE STUDIOS**\nスタジオのメインチャットです！ゲームについて語り合いましょう。',
+        pt: '💬 **Bem-vindos ao Chat Geral — NIGHTGATE STUDIOS**\nBem-vindos ao ponto de encontro principal! Conversem sobre jogos.',
+        ru: '💬 **Добро пожаловать в Общий чат — NIGHTGATE STUDIOS**\nОбщайтесь об играх и знакомьтесь с сообществом!',
+        ko: '💬 **일반 채팅방에 오신 것을 환영합니다 — NIGHTGATE STUDIOS**\n게임 이야기를 나누고 커뮤니티와 소통해 보세요!',
+        zh: '💬 **欢迎来到综合聊天室 — NIGHTGATE STUDIOS**\n欢迎来到工作室主聊天室！畅聊游戏，结识伙伴。',
+        it: '💬 **Benvenuti nella Chat Generale — NIGHTGATE STUDIOS**\nParlate di giochi e conoscete la community!',
+        nl: '💬 **Welkom in de Algemene Chat — NIGHTGATE STUDIOS**\nPraat over games en ontmoet de community!',
+        pl: '💬 **Witamy na Czacie Ogólnym — NIGHTGATE STUDIOS**\nRozmawiaj o grach i poznaj społeczność!',
+        hi: '💬 **सामान्य चैट में आपका स्वागत है — NIGHTGATE STUDIOS**\nगेम्स के बारे में बात करें और समुदाय से जुड़ें!',
+        id: '💬 **Selamat Datang di Obrolan Umum — NIGHTGATE STUDIOS**\nBahas game dan kenali komunitas kami!',
+        sv: '💬 **Välkommen till Allmän Chatt — NIGHTGATE STUDIOS**\nPrata om spel och lär känna gemenskapen!',
+        el: '💬 **Καλώς ήρθατε στο Γενικό Chat — NIGHTGATE STUDIOS**\nΣυζητήστε για παιχνίδια και γνωρίστε την κοινότητα!',
+        uk: '💬 **Ласкаво просимо до Загального чату — NIGHTGATE STUDIOS**\nСпілкуйтеся про ігри та знайомтеся зі спільнотою!'
+      };
+      const text = genText[lang];
+      if (!text) return;
+      return interaction.reply({ content: text, flags: MessageFlags.Ephemeral });
+    }
+
+    if (interaction.isStringSelectMenu() && interaction.customId === 'ticket_lang') {
+      const lang = interaction.values[0];
+      const ticketText = {
+        ar: '🎫 **الدعم الفني — NIGHTGATE STUDIOS**\nهل تحتاج مساعدة أو تريد الإبلاغ عن مشكلة أو التواصل مع الفريق؟ اضغط على زر **Open Ticket** لفتح تذكرة خاصة.',
+        es: '🎫 **Soporte — NIGHTGATE STUDIOS**\n¿Necesitas ayuda o quieres contactar al equipo? Haz clic en **Open Ticket** para abrir un ticket privado.',
+        fr: '🎫 **Support — NIGHTGATE STUDIOS**\nBesoin d’aide ou de contacter l’équipe ? Cliquez sur **Open Ticket** pour ouvrir un ticket privé.',
+        de: '🎫 **Support — NIGHTGATE STUDIOS**\nBrauchst du Hilfe? Klicke auf **Open Ticket**, um ein privates Support-Ticket zu öffnen.',
+        tr: '🎫 **Destek — NIGHTGATE STUDIOS**\nYardıma mı ihtiyacınız var? Özel destek talebi açmak için **Open Ticket** butonuna tıklayın.',
+        ja: '🎫 **サポート — NIGHTGATE STUDIOS**\nお困りですか？**Open Ticket** ボタンを押して専用チケットを開いてください。',
+        pt: '🎫 **Suporte — NIGHTGATE STUDIOS**\nPrecisa de ajuda? Clique em **Open Ticket** para abrir um ticket privado.',
+        ru: '🎫 **Поддержка — NIGHTGATE STUDIOS**\nНужна помощь? Нажмите **Open Ticket**, чтобы открыть приватный тикет.',
+        ko: '🎫 **지원 — NIGHTGATE STUDIOS**\n도움이 필요하신가요? **Open Ticket** 버튼을 눌러 비공개 티켓을 여세요.',
+        zh: '🎫 **支持 — NIGHTGATE STUDIOS**\n需要帮助吗？点击 **Open Ticket** 按钮开启私人工单。',
+        it: '🎫 **Supporto — NIGHTGATE STUDIOS**\nHai bisogno di aiuto? Clicca **Open Ticket** per aprire un ticket privato.',
+        nl: '🎫 **Ondersteuning — NIGHTGATE STUDIOS**\nHulp nodig? Klik op **Open Ticket** om een privé-ticket te openen.',
+        pl: '🎫 **Wsparcie — NIGHTGATE STUDIOS**\nPotrzebujesz pomocy? Kliknij **Open Ticket**, aby otworzyć prywatny bilet.',
+        hi: '🎫 **सहायता — NIGHTGATE STUDIOS**\nमदद चाहिए? निजी टिकट खोलने के लिए **Open Ticket** पर क्लिक करें।',
+        id: '🎫 **Dukungan — NIGHTGATE STUDIOS**\nButuh bantuan? Klik **Open Ticket** untuk membuka tiket pribadi.',
+        sv: '🎫 **Support — NIGHTGATE STUDIOS**\nBehöver du hjälp? Klicka på **Open Ticket** för att öppna en privat ticket.',
+        el: '🎫 **Υποστήριξη — NIGHTGATE STUDIOS**\nΧρειάζεστε βοήθεια; Πατήστε **Open Ticket** για να ανοίξετε ένα ιδιωτικό ticket.',
+        uk: '🎫 **Підтримка — NIGHTGATE STUDIOS**\nПотрібна допомога? Натисніть **Open Ticket**, щоб відкрити приватний тікет.'
+      };
+      const text = ticketText[lang];
+      if (!text) return;
+      return interaction.reply({ content: text, flags: MessageFlags.Ephemeral });
+    }
+
+    if (interaction.isStringSelectMenu() && interaction.customId === 'rules_lang') {
+      const lang = interaction.values[0];
+      const rulesByLang = {
+        ar: {
+          title: '📜 NIGHTGATE STUDIOS — قوانين السيرفر',
+          fields: [
+            { name: '1. الاحترام المتبادل', value: 'احترم جميع الأعضاء واللاعبين والمطورين. يُمنع التنمر أو الإساءة.' },
+            { name: '2. الالتزام بمحتوى الرومات', value: 'استخدم كل روم للغرض المخصص له (الأفكار، البلاغات، الشات).' },
+            { name: '3. يمنع السبام والإعلانات', value: 'يُمنع تكرار الرسائل أو نشر روابط سيرفرات أخرى بدون إذن.' },
+            { name: '4. النقد البناء', value: 'نرحب بأفكاركم! اجعلوا ملاحظات الألعاب وبلاغات الأخطاء واضحة وبناءة.' },
+            { name: '5. قوانين ديسكورد', value: 'تُطبق شروط خدمة وإرشادات مجتمع ديسكورد في جميع الأوقات.' }
+          ]
+        },
+        es: {
+          title: '📜 NIGHTGATE STUDIOS — Reglas del Servidor',
+          fields: [
+            { name: '1. Sé respetuoso', value: 'Trata a todos los miembros y desarrolladores con respeto. Cero acoso o toxicidad.' },
+            { name: '2. Mantén el tema del canal', value: 'Usa cada canal para su propósito (sugerencias, bugs, chat).' },
+            { name: '3. Sin spam ni autopromoción', value: 'No hagas spam ni publiques enlaces de otros servidores sin permiso.' },
+            { name: '4. Crítica constructiva', value: '¡Nos encantan tus ideas! Mantén tus comentarios claros y constructivos.' },
+            { name: '5. Sigue los TdS de Discord', value: 'Se aplican los Términos de Servicio y Normas de la Comunidad de Discord.' }
+          ]
+        },
+        fr: {
+          title: '📜 NIGHTGATE STUDIOS — Règlement du Serveur',
+          fields: [
+            { name: '1. Soyez respectueux', value: 'Traitez tous les membres et développeurs avec respect. Aucun harcèlement.' },
+            { name: '2. Respectez les salons', value: 'Utilisez chaque salon pour son sujet (suggestions, bugs, discussion).' },
+            { name: '3. Pas de spam ni de pub', value: 'Ne spammez pas et ne partagez pas de liens sans autorisation.' },
+            { name: '4. Retours constructifs', value: 'Vos idées sont les bienvenues ! Restez clairs et constructifs.' },
+            { name: '5. Respectez les CGU Discord', value: 'Les conditions d’utilisation de Discord s’appliquent à tout moment.' }
+          ]
+        },
+        de: {
+          title: '📜 NIGHTGATE STUDIOS — Serverregeln',
+          fields: [
+            { name: '1. Sei respektvoll', value: 'Behandle alle Mitglieder und Entwickler mit Respekt. Keine Beleidigungen.' },
+            { name: '2. Bleib beim Thema', value: 'Nutze jeden Kanal für seinen Zweck (Ideen, Bugs, Chat).' },
+            { name: '3. Kein Spam / Eigenwerbung', value: 'Kein Spam und keine Werbung für fremde Server ohne Erlaubnis.' },
+            { name: '4. Konstruktives Feedback', value: 'Wir freuen uns über Feedback – bleib sachlich und hilfreich.' },
+            { name: '5. Discord-Richtlinien', value: 'Die Nutzungsbedingungen von Discord gelten jederzeit.' }
+          ]
+        },
+        tr: {
+          title: '📜 NIGHTGATE STUDIOS — Sunucu Kuralları',
+          fields: [
+            { name: '1. Saygılı Olun', value: 'Tüm üyelere ve geliştiricilere saygılı davranın. Hakaret ve toksiklik yasaktır.' },
+            { name: '2. Kanalları Amacına Uygun Kullanın', value: 'Öneriler, hata bildirimleri ve sohbet için doğru kanalları kullanın.' },
+            { name: '3. Spam ve Reklam Yasaktır', value: 'İzinsiz başka sunucu linkleri paylaşmayın veya spam yapmayın.' },
+            { name: '4. Yapıcı Geri Bildirim', value: 'Fikirlerinizi seviyoruz! Geri bildirimlerinizi açık ve yapıcı tutun.' },
+            { name: '5. Discord Kuralları', value: 'Discord Hizmet Şartları her zaman geçerlidir.' }
+          ]
+        },
+        ja: {
+          title: '📜 NIGHTGATE STUDIOS — サーバールール',
+          fields: [
+            { name: '1. 礼儀を守る', value: 'すべてのメンバーと開発者に敬意を持って接してください。' },
+            { name: '2. チャンネルの話題を守る', value: '提案、バグ報告、雑談など適切なチャンネルを使用してください。' },
+            { name: '3. スパム・宣伝禁止', value: '許可なく他のサーバーのリンクを貼ったりスパムしないでください。' },
+            { name: '4. 建設的なフィードバック', value: 'ご意見やバグ報告は分かりやすく建設的にお願いします。' },
+            { name: '5. Discord利用規約の遵守', value: '常にDiscordの利用規約とコミュニティガイドラインが適用されます。' }
+          ]
+        },
+        pt: {
+          title: '📜 NIGHTGATE STUDIOS — Regras do Servidor',
+          fields: [
+            { name: '1. Seja respeitoso', value: 'Trate todos com respeito. Sem assédio ou toxicidade.' },
+            { name: '2. Mantenha o foco do canal', value: 'Use cada canal para seu propósito.' },
+            { name: '3. Sem spam ou divulgação', value: 'Não faça spam nem envie links sem permissão.' },
+            { name: '4. Feedback construtivo', value: 'Mantenha sugestões e relatos de bugs claros.' },
+            { name: '5. Siga os Termos do Discord', value: 'Os Termos de Serviço do Discord aplicam-se sempre.' }
+          ]
+        },
+        ru: {
+          title: '📜 NIGHTGATE STUDIOS — Правила сервера',
+          fields: [
+            { name: '1. Будьте вежливы', value: 'Уважайте всех участников и разработчиков.' },
+            { name: '2. Соблюдайте тематику каналов', value: 'Используйте каналы по их назначению.' },
+            { name: '3. Без спама и рекламы', value: 'Запрещен спам и реклама сторонних серверов.' },
+            { name: '4. Конструктивный фидбек', value: 'Описывайте идеи и баги четко и вежливо.' },
+            { name: '5. Правила Discord', value: 'Соблюдайте Условия использования Discord.' }
+          ]
+        },
+        ko: {
+          title: '📜 NIGHTGATE STUDIOS — 서버 규칙',
+          fields: [
+            { name: '1. 서로 존중하기', value: '모든 멤버와 개발자를 존중해 주세요.' },
+            { name: '2. 채널 주제 지키기', value: '각 채널의 목적에 맞게 이용해 주세요.' },
+            { name: '3. 스팸 및 홍보 금지', value: '허가 없는 홍보나 도배를 금지합니다.' },
+            { name: '4. 건설적인 피드백', value: '아이디어와 버그 제보는 명확하게 작성해 주세요.' },
+            { name: '5. Discord 약관 준수', value: 'Discord 서비스 약관이 항상 적용됩니다.' }
+          ]
+        },
+        zh: {
+          title: '📜 NIGHTGATE STUDIOS — 服务器规则',
+          fields: [
+            { name: '1. 互相尊重', value: '尊重所有成员和开发者，禁止骚扰或恶意攻击。' },
+            { name: '2. 按频道主题发言', value: '请在对应频道发布建议、错误报告或聊天。' },
+            { name: '3. 禁止刷屏和广告', value: '未经允许禁止刷屏或宣传其他服务器。' },
+            { name: '4. 建设性反馈', value: '请清晰、有建设性地反馈游戏问题和建议。' },
+            { name: '5. 遵守 Discord 条款', value: '任何时候都需遵守 Discord 服务条款。' }
+          ]
+        },
+        it: {
+          title: '📜 NIGHTGATE STUDIOS — Regole del Server',
+          fields: [
+            { name: '1. Sii rispettoso', value: 'Tratta tutti con rispetto. Nessuna molestia o tossicità.' },
+            { name: '2. Rispetta i canali', value: 'Usa ogni canale per il suo scopo.' },
+            { name: '3. Niente spam o autopromozione', value: 'Non fare spam né pubblicare link senza permesso.' },
+            { name: '4. Feedback costruttivo', value: 'Mantieni chiari i suggerimenti e le segnalazioni.' },
+            { name: '5. Termini di Discord', value: 'Si applicano sempre i Termini di Servizio di Discord.' }
+          ]
+        },
+        nl: {
+          title: '📜 NIGHTGATE STUDIOS — Serverregels',
+          fields: [
+            { name: '1. Wees respectvol', value: 'Behandel iedereen met respect. Geen intimidatie.' },
+            { name: '2. Blijf on-topic', value: 'Gebruik elk kanaal waarvoor het bedoeld is.' },
+            { name: '3. Geen spam of zelfpromotie', value: 'Geen spam of reclame zonder toestemming.' },
+            { name: '4. Constructieve feedback', value: 'Houd ideeën en bugrapporten duidelijk.' },
+            { name: '5. Discord-voorwaarden', value: 'De servicevoorwaarden van Discord zijn altijd van toepassing.' }
+          ]
+        },
+        pl: {
+          title: '📜 NIGHTGATE STUDIOS — Zasady Serwera',
+          fields: [
+            { name: '1. Bądź kulturalny', value: 'Traktuj wszystkich z szacunkiem.' },
+            { name: '2. Trzymaj się tematu', value: 'Używaj kanałów zgodnie z ich przeznaczeniem.' },
+            { name: '3. Zakaz spamu i reklam', value: 'Nie spamuj ani nie reklamuj innych serwerów.' },
+            { name: '4. Konstruktywne opinie', value: 'Zgłaszaj błędy i pomysły w jasny sposób.' },
+            { name: '5. Regulamin Discord', value: 'Zawsze obowiązuje regulamin Discorda.' }
+          ]
+        },
+        hi: {
+          title: '📜 NIGHTGATE STUDIOS — सर्वर नियम',
+          fields: [
+            { name: '1. सम्मानजनक रहें', value: 'सभी सदस्यों और डेवलपर्स का सम्मान करें।' },
+            { name: '2. विषय पर रहें', value: 'प्रत्येक चैनल का उपयोग उसके उद्देश्य के अनुसार करें।' },
+            { name: '3. स्पैम या प्रचार नहीं', value: 'बिना अनुमति के स्पैम या विज्ञापन न करें।' },
+            { name: '4. रचनात्मक प्रतिक्रिया', value: 'गेम के सुझाव और बग रिपोर्ट स्पष्ट रखें।' },
+            { name: '5. Discord नियम', value: 'Discord की सेवा की शर्तें हमेशा लागू होती हैं।' }
+          ]
+        },
+        id: {
+          title: '📜 NIGHTGATE STUDIOS — Aturan Server',
+          fields: [
+            { name: '1. Saling Menghormati', value: 'Hormati semua anggota dan pengembang.' },
+            { name: '2. Sesuai Topik Channel', value: 'Gunakan setiap channel sesuai fungsinya.' },
+            { name: '3. Dilarang Spam / Promosi', value: 'Jangan spam atau promosi tanpa izin.' },
+            { name: '4. Masukan Konstruktif', value: 'Sampaikan ide dan laporan bug dengan jelas.' },
+            { name: '5. Patuhi ToS Discord', value: 'Ketentuan Layanan Discord selalu berlaku.' }
+          ]
+        },
+        sv: {
+          title: '📜 NIGHTGATE STUDIOS — Serverregler',
+          fields: [
+            { name: '1. Var respektfull', value: 'Behandla alla medlemmar och utvecklare med respekt.' },
+            { name: '2. Håll dig till ämnet', value: 'Använd varje kanal för sitt syfte.' },
+            { name: '3. Ingen spam eller reklam', value: 'Spamma inte och gör inte reklam utan tillstånd.' },
+            { name: '4. Konstruktiv feedback', value: 'Håll spelidéer och buggrapporter tydliga.' },
+            { name: '5. Följ Discords villkor', value: 'Discords användarvillkor gäller alltid.' }
+          ]
+        },
+        el: {
+          title: '📜 NIGHTGATE STUDIOS — Κανόνες Διακομιστή',
+          fields: [
+            { name: '1. Σεβασμός', value: 'Συμπεριφερθείτε με σεβασμό σε όλα τα μέλη.' },
+            { name: '2. Εντός θέματος', value: 'Χρησιμοποιείτε κάθε κανάλι για τον σκοπό του.' },
+            { name: '3. Όχι spam ή διαφήμιση', value: 'Μην κάνετε spam ή διαφήμιση χωρίς άδεια.' },
+            { name: '4. Εποικοδομητικά σχόλια', value: 'Κρατήστε τις αναφορές σφαλμάτων ξεκάθαρες.' },
+            { name: '5. Όροι Discord', value: 'Ισχύουν πάντα οι Όροι Παροχής Υπηρεσιών του Discord.' }
+          ]
+        },
+        uk: {
+          title: '📜 NIGHTGATE STUDIOS — Правила сервера',
+          fields: [
+            { name: '1. Будьте ввічливими', value: 'Поважайте всіх учасників і розробників.' },
+            { name: '2. Дотримуйтесь теми', value: 'Використовуйте канали за їхнім призначенням.' },
+            { name: '3. Без спаму та реклами', value: 'Заборонено спам і рекламу без дозволу.' },
+            { name: '4. Конструктивний фідбек', value: 'Описуйте ідеї та баги чітко й ввічливо.' },
+            { name: '5. Правила Discord', value: 'Умови використання Discord діють завжди.' }
+          ]
+        }
+      };
+
+      const data = rulesByLang[lang];
+      if (!data) return;
+      const embed = new EmbedBuilder().setColor(0xf5a623).setTitle(data.title).addFields(data.fields).setFooter({ text: 'NIGHTGATE STUDIOS' });
+      return interaction.reply({ embeds: [embed], flags: MessageFlags.Ephemeral });
+    }
+
+    if (interaction.isStringSelectMenu() && interaction.customId === 'select_languages') {
+      const selected = interaction.values;
+      const allLangRoles = interaction.guild.roles.cache.filter((r) =>
+        ['🇸🇦 Arabic', '🇬🇧 English', '🇪🇸 Español', '🇫🇷 Français', '🇩🇪 Deutsch', '🇹🇷 Türkçe', '🇯🇵 日本語', '🇵🇹 Português', '🇷🇺 Русский', '🇰🇷 한국어', '🇨🇳 中文', '🇮🇹 Italiano', '🇳🇱 Nederlands', '🇵🇱 Polski', '🇮🇳 हिन्दी', '🇮🇩 Indonesia', '🇸🇪 Svenska', '🇬🇷 Ελληνικά', '🇺🇦 Українська'].includes(r.name)
+      );
+
+      for (const [, role] of allLangRoles) {
+        if (selected.includes(role.name)) {
+          if (!interaction.member.roles.cache.has(role.id)) await interaction.member.roles.add(role);
+        } else {
+          if (interaction.member.roles.cache.has(role.id)) await interaction.member.roles.remove(role);
+        }
+      }
+
+      return interaction.reply({
+        content: selected.length
+          ? `Updated your languages: **${selected.join(', ')}** ✅`
+          : 'Removed all language roles.',
+        flags: MessageFlags.Ephemeral,
+      });
+    }
+
+    if (interaction.isButton()) {
+      if (interaction.customId === 'open_ticket') {
+        const cleanName = interaction.user.username.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 15) || interaction.user.id;
+        const channelName = `ticket-${cleanName}`;
+        const existing = interaction.guild.channels.cache.find((c) => c.name === channelName);
+        if (existing) {
+          return interaction.reply({ content: `You already have an open ticket: ${existing}`, flags: MessageFlags.Ephemeral });
+        }
+
+        const adminRole = interaction.guild.roles.cache.find((r) => r.name.includes('Admin'));
+        const modRole = interaction.guild.roles.cache.find((r) => r.name.includes('Moderator'));
+        const overwrites = [
+          { id: interaction.guild.roles.everyone.id, deny: [PermissionFlagsBits.ViewChannel] },
+          { id: interaction.user.id, allow: [PermissionFlagsBits.ViewChannel, PermissionFlagsBits.SendMessages, PermissionFlagsBits.ReadMessageHistory] },
+          { id: interaction.client.user.id, allow: [PermissionFlagsBits.ViewChannel, PermissionFlagsBits.SendMessages, PermissionFlagsBits.ManageChannels] },
+        ];
+        if (adminRole) overwrites.push({ id: adminRole.id, allow: [PermissionFlagsBits.ViewChannel, PermissionFlagsBits.SendMessages] });
+        if (modRole) overwrites.push({ id: modRole.id, allow: [PermissionFlagsBits.ViewChannel, PermissionFlagsBits.SendMessages] });
+
+        const ticketChannel = await interaction.guild.channels.create({
+          name: channelName,
+          type: ChannelType.GuildText,
+          parent: interaction.channel.parentId,
+          permissionOverwrites: overwrites,
+        });
+
+        const embed = new EmbedBuilder()
+          .setColor(0xf5a623)
+          .setTitle('🎫 NIGHTGATE STUDIOS — Support Ticket')
+          .setDescription(`Welcome ${interaction.user}! Please describe your issue or question and our team will assist you shortly.\nأهلاً بك! اشرح مشكلتك أو استفسارك وسيرد عليك الفريق قريباً.`)
+          .setTimestamp();
+        const closeRow = new ActionRowBuilder().addComponents(
+          new ButtonBuilder().setCustomId('close_ticket').setLabel('🔒 Close Ticket | إغلاق التذكرة').setStyle(ButtonStyle.Danger)
+        );
+        await ticketChannel.send({ content: `${interaction.user}`, embeds: [embed], components: [closeRow] });
+        return interaction.reply({ content: `Ticket created: ${ticketChannel}`, flags: MessageFlags.Ephemeral });
+      }
+
+      if (interaction.customId === 'close_ticket') {
+        await interaction.reply({ content: '🔒 Saving transcript and closing ticket in 3 seconds...' });
+        try {
+          const messages = await interaction.channel.messages.fetch({ limit: 100 });
+          const sorted = [...messages.values()].reverse();
+          const lines = sorted.map((m) => {
+            const time = new Date(m.createdTimestamp).toISOString();
+            const content = m.content || (m.embeds.length ? `[Embed: ${m.embeds[0].title ?? ''}]` : '[Attachment/Component]');
+            return `[${time}] ${m.author.tag}: ${content}`;
+          });
+          const transcript = Buffer.from(
+            `NIGHTGATE STUDIOS — Ticket Transcript: #${interaction.channel.name}\nClosed by: ${interaction.user.tag}\n\n${lines.join('\n')}`,
+            'utf8'
+          );
+          const logCh = interaction.guild.channels.cache.find((c) => c.name.includes('mod-logs') && c.isTextBased());
+          if (logCh) {
+            await logCh.send({
+              content: `📄 **Ticket Transcript:** \`#${interaction.channel.name}\` (Closed by ${interaction.user.tag})`,
+              files: [{ attachment: transcript, name: `${interaction.channel.name}-transcript.txt` }],
+            });
+          }
+        } catch (err) {
+          console.error('[ERROR] Transcript save failed:', err);
+        }
+        setTimeout(() => interaction.channel.delete().catch(() => {}), 3000);
+        return;
+      }
+
+      const roleMap = {
+        role_etherwrath: 'EtherWrath Player',
+      };
+      const targetName = roleMap[interaction.customId];
+      if (!targetName) return;
+
+      const role = interaction.guild.roles.cache.find((r) => r.name.includes(targetName));
+      if (!role) {
+        return interaction.reply({ content: 'Role not found.', flags: MessageFlags.Ephemeral });
+      }
+
+      const hasRole = interaction.member.roles.cache.has(role.id);
+      if (hasRole) {
+        await interaction.member.roles.remove(role);
+        return interaction.reply({ content: `Removed role **${role.name}**.`, flags: MessageFlags.Ephemeral });
+      } else {
+        await interaction.member.roles.add(role);
+        return interaction.reply({ content: `Added role **${role.name}**!`, flags: MessageFlags.Ephemeral });
+      }
+    }
+
     if (!interaction.isChatInputCommand()) return;
 
     const command = interaction.client.commands.get(interaction.commandName);
