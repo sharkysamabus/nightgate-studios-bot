@@ -40,6 +40,19 @@ module.exports = {
 
       await welcomeChannel.send({ content: `${member}`, embeds: [embed] });
       await welcomeChannel.send('━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
+
+      // Send a sleek Welcome DM (fails silently if DMs are closed)
+      const dmEmbed = new EmbedBuilder()
+        .setColor(0xf5a623)
+        .setTitle('👋 Welcome to NIGHTGATE STUDIOS!')
+        .setDescription(
+          `Thanks for joining our official game studio server!\n\n` +
+          `• Pick your **language** and **EtherWrath** access in **Channels & Roles**\n` +
+          `• Read the rules in **#rules**\n` +
+          `• Need help? Open a ticket in **#support-tickets**`
+        )
+        .setFooter({ text: 'NIGHTGATE STUDIOS' });
+      await member.send({ embeds: [dmEmbed] }).catch(() => {});
     } catch (error) {
       console.error('[ERROR] Welcome event failed:', error);
     }
