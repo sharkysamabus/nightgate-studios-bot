@@ -7,11 +7,46 @@ const {
   ActionRowBuilder,
   ButtonBuilder,
   ButtonStyle,
+  ModalBuilder,
+  TextInputBuilder,
+  TextInputStyle,
 } = require('discord.js');
 
 module.exports = {
   name: Events.InteractionCreate,
   async execute(interaction) {
+    // Handle Playtester application modal submit
+    if (interaction.isModalSubmit() && interaction.customId === 'playtest_modal') {
+      const device = interaction.fields.getTextInputValue('pt_device');
+      const exp = interaction.fields.getTextInputValue('pt_exp');
+      const reason = interaction.fields.getTextInputValue('pt_reason');
+
+      const staffCh = interaction.guild.channels.cache.find((c) => c.name.includes('staff-chat') && c.isTextBased());
+      if (staffCh) {
+        const embed = new EmbedBuilder()
+          .setColor(0x2ed573)
+          .setTitle('🎮 New Playtester Application')
+          .setThumbnail(interaction.user.displayAvatarURL({ size: 128 }))
+          .addFields(
+            { name: 'Applicant', value: `${interaction.user} (${interaction.user.tag})`, inline: true },
+            { name: 'Device', value: device, inline: true },
+            { name: 'Experience', value: exp },
+            { name: 'Why EtherWrath?', value: reason }
+          )
+          .setTimestamp();
+
+        const row = new ActionRowBuilder().addComponents(
+          new ButtonBuilder().setCustomId(`pt_approve_${interaction.user.id}`).setLabel('✅ Approve').setStyle(ButtonStyle.Success),
+          new ButtonBuilder().setCustomId(`pt_reject_${interaction.user.id}`).setLabel('❌ Reject').setStyle(ButtonStyle.Danger)
+        );
+        await staffCh.send({ embeds: [embed], components: [row] });
+      }
+      return interaction.reply({
+        content: 'Your **Playtester** application has been submitted to the NIGHTGATE STUDIOS team! ✅\nتم إرسال طلبك بنجاح إلى فريق الإدارة.',
+        flags: MessageFlags.Ephemeral,
+      });
+    }
+
     if (interaction.isStringSelectMenu() && interaction.customId === 'general_lang') {
       const lang = interaction.values[0];
       const genText = {
@@ -280,6 +315,62 @@ module.exports = {
     }
 
     if (interaction.isButton()) {
+      // Open Playtester application modal
+      if (interaction.customId === 'apply_playtester') {
+        const modal = new ModalBuilder()
+          .setCustomId('playtest_modal')
+          .setTitle('🎮 Playtester Application | طلب اختبار اللعبة');
+
+        modal.addComponents(
+          new ActionRowBuilder().addComponents(
+            new TextInputBuilder()
+              .setCustomId('pt_device')
+              .setLabel('Your Device / الجهاز (PC, Mobile, etc.)')
+              .setStyle(TextInputStyle.Short)
+              .setRequired(true)
+          ),
+          new ActionRowBuilder().addComponents(
+            new TextInputBuilder()
+              .setCustomId('pt_exp')
+              .setLabel('Testing Experience / خبرتك في اختبار الألعاب')
+              .setStyle(TextInputStyle.Paragraph)
+              .setRequired(true)
+          ),
+          new ActionRowBuilder().addComponents(
+            new TextInputBuilder()
+              .setCustomId('pt_reason')
+              .setLabel('Why do you want to test EtherWrath?')
+              .setStyle(TextInputStyle.Paragraph)
+              .setRequired(true)
+          )
+        );
+        return interaction.showModal(modal);
+      }
+
+      // Approve / Reject Playtester application
+      if (interaction.customId.startsWith('pt_approve_') || interaction.customId.startsWith('pt_reject_')) {
+        if (!interaction.member.permissions.has(PermissionFlagsBits.ManageRoles)) {
+          return interaction.reply({ content: 'Staff only.', flags: MessageFlags.Ephemeral });
+        }
+        const isApprove = interaction.customId.startsWith('pt_approve_');
+        const userId = interaction.customId.replace(isApprove ? 'pt_approve_' : 'pt_reject_', '');
+        const target = await interaction.guild.members.fetch(userId).catch(() => null);
+
+        if (isApprove && target) {
+          const role = interaction.guild.roles.cache.find((r) => r.name.includes('Playtester'));
+          if (role) await target.roles.add(role).catch(() => {});
+          await target.send('🎉 Congratulations! Your **NIGHTGATE STUDIOS Playtester** application was **approved**!').catch(() => {});
+        } else if (!isApprove && target) {
+          await target.send('Thank you for applying! Unfortunately, your **Playtester** application was not accepted this time.').catch(() => {});
+        }
+
+        const updatedEmbed = EmbedBuilder.from(interaction.message.embeds[0])
+          .setColor(isApprove ? 0x2ed573 : 0xe74c3c)
+          .addFields({ name: 'Status', value: `${isApprove ? '✅ Approved' : '❌ Rejected'} by ${interaction.user.tag}` });
+
+        return interaction.update({ embeds: [updatedEmbed], components: [] });
+      }
+
       if (interaction.customId === 'open_ticket') {
         const cleanName = interaction.user.username.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 15) || interaction.user.id;
         const channelName = `ticket-${cleanName}`;
