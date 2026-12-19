@@ -398,6 +398,35 @@ module.exports = {
     }
 
     if (interaction.isButton()) {
+      // Auto-translate #about and #roles-info by user's Discord account language
+      if (interaction.customId === 'auto_about') {
+        const code = (interaction.locale || 'en').split('-')[0].toLowerCase();
+        const aboutMap = {
+          ar: '🏰 **حول NIGHTGATE STUDIOS**\nأهلاً بكم في السيرفر الرسمي لاستديو **NIGHTGATE STUDIOS**!\n• **24 لغة:** اختر لغتك من **Channels & Roles**.\n• **EtherWrath:** أخبار، نقاش، منتديات أفكار وبلاغات.\n• **TempVoice:** ادخل **➕・Join to Create** لإنشاء رومك الصوتي الخاص.\n• **الدعم:** افتح تذكرة في `#🎫・support-tickets` أو اضغط يمين على أي رسالة → **Apps → Report Message**.\n• **الأوامر:** اكتب `/help` لعرض جميع الأوامر الـ 20.',
+          es: '🏰 **Sobre NIGHTGATE STUDIOS**\n¡Bienvenido al servidor oficial! 24 idiomas en **Channels & Roles**, canales de **EtherWrath**, salas **TempVoice**, soporte por tickets y `/help` con 20 comandos.',
+          fr: '🏰 **À propos de NIGHTGATE STUDIOS**\nBienvenue sur le serveur officiel ! 24 langues dans **Channels & Roles**, salons **EtherWrath**, **TempVoice**, tickets et `/help` (20 commandes).',
+          de: '🏰 **Über NIGHTGATE STUDIOS**\nWillkommen! 24 Sprachen in **Channels & Roles**, **EtherWrath**-Kanäle, **TempVoice**, Tickets und `/help` (20 Befehle).',
+          tr: '🏰 **NIGHTGATE STUDIOS Hakkında**\nHoş geldiniz! **Channels & Roles** içinde 24 dil, **EtherWrath** kanalları, **TempVoice**, ticket desteği ve `/help` (20 komut).',
+          ja: '🏰 **NIGHTGATE STUDIOS について**\n公式サーバーへようこそ！**Channels & Roles** に24言語、**EtherWrath** チャンネル、**TempVoice**、チケット、`/help`（20コマンド）。',
+        };
+        const text = aboutMap[code] || '🏰 **About NIGHTGATE STUDIOS**\nWelcome to the official server! 24 languages in **Channels & Roles**, **EtherWrath** channels, **TempVoice**, support tickets, and `/help` (20 commands).';
+        return interaction.reply({ content: text, flags: MessageFlags.Ephemeral });
+      }
+
+      if (interaction.customId === 'auto_roles_info') {
+        const code = (interaction.locale || 'en').split('-')[0].toLowerCase();
+        const rolesMap = {
+          ar: '🏅 **دليل رتب NIGHTGATE STUDIOS**\n• **👑 Founder:** قائد الاستديو والسيرفر\n• **🤝 Co-Founder:** مساعد القائد والإدارة العليا\n• **📋 Studio Manager:** مدير الاستديو للمساعدة في الإدارة\n• **🛡️ Admin:** مسؤول السيرفر\n• **🔨 Moderator:** مشرف الحماية والنظام\n• **💻 Developer / 🎨 Artist:** فريق التطوير والتصميم\n• **🎮 Playtester:** حصري للـ Boosters لاختبار **EtherWrath**\n• **⭐ VIP:** الداعمون المميزون\n• **⚔️ EtherWrath Player:** يفتح رومات اللعبة\n• **👤 Member:** جميع الأعضاء\n• **🤖 Bots:** البوتات الرسمية',
+          es: '🏅 **Guía de Roles**\nFounder, Co-Founder, Studio Manager, Admin, Moderator, Developer, Artist, Playtester (Boosters), VIP, EtherWrath Player, Member, Bots.',
+          fr: '🏅 **Guide des Rôles**\nFounder, Co-Founder, Studio Manager, Admin, Moderator, Developer, Artist, Playtester (Boosters), VIP, EtherWrath Player, Member, Bots.',
+          de: '🏅 **Rollenübersicht**\nFounder, Co-Founder, Studio Manager, Admin, Moderator, Developer, Artist, Playtester (Boosters), VIP, EtherWrath Player, Member, Bots.',
+          tr: '🏅 **Rol Rehberi**\nFounder, Co-Founder, Studio Manager, Admin, Moderator, Developer, Artist, Playtester (Boosters), VIP, EtherWrath Player, Member, Bots.',
+          ja: '🏅 **ロールガイド**\nFounder, Co-Founder, Studio Manager, Admin, Moderator, Developer, Artist, Playtester (Boosters), VIP, EtherWrath Player, Member, Bots.',
+        };
+        const text = rolesMap[code] || '🏅 **Roles Guide**\nFounder, Co-Founder, Studio Manager, Admin, Moderator, Developer, Artist, Playtester (Boosters), VIP, EtherWrath Player, Member, Bots.';
+        return interaction.reply({ content: text, flags: MessageFlags.Ephemeral });
+      }
+
       // TempVoice control panel buttons
       if (interaction.customId.startsWith('tv_')) {
         const vc = interaction.member.voice?.channel;
