@@ -2,12 +2,13 @@ const {
   SlashCommandBuilder,
   EmbedBuilder,
   ActionRowBuilder,
-  StringSelectMenuBuilder,
+  ButtonBuilder,
+  ButtonStyle,
   MessageFlags,
 } = require('discord.js');
 
 const categories = {
-  utility: {
+  help_utility: {
     title: '🛠️ Utility Commands',
     description:
       '**/ping** — Check bot & Discord API latency\n' +
@@ -20,7 +21,7 @@ const categories = {
       '**/leaderboard** — View top 10 most active members\n' +
       '**/help** — Open this help menu',
   },
-  moderation: {
+  help_moderation: {
     title: '🔨 Moderation Commands',
     description:
       '**/clear** — Bulk delete messages (1–100)\n' +
@@ -31,7 +32,7 @@ const categories = {
       '**/unlock** — Unlock the current channel\n' +
       '**/slowmode** — Set slowmode delay in seconds',
   },
-  admin: {
+  help_admin: {
     title: '👑 Admin & Community Commands',
     description:
       '**/announce** — Send a formatted embed announcement\n' +
@@ -48,25 +49,20 @@ module.exports = {
     const embed = new EmbedBuilder()
       .setColor(0xf5a623)
       .setTitle('📖 NIGHTGATE STUDIOS — Help Center')
-      .setDescription('Select a category below to view all available commands!\n*(Tip: Right-click any message → **Apps → Report Message** to alert staff!)*')
+      .setDescription('Click a category below to view all available commands!\n*(Tip: Right-click any message → **Apps → Report Message** to alert staff!)*')
       .setFooter({ text: 'NIGHTGATE STUDIOS Bot' });
 
     const row = new ActionRowBuilder().addComponents(
-      new StringSelectMenuBuilder()
-        .setCustomId('help_category')
-        .setPlaceholder('Select a command category...')
-        .addOptions([
-          { label: '🛠️ Utility (9)', value: 'utility' },
-          { label: '🔨 Moderation (7)', value: 'moderation' },
-          { label: '👑 Admin & Community (3)', value: 'admin' },
-        ])
+      new ButtonBuilder().setCustomId('help_utility').setLabel('🛠️ Utility (9)').setStyle(ButtonStyle.Primary),
+      new ButtonBuilder().setCustomId('help_moderation').setLabel('🔨 Moderation (7)').setStyle(ButtonStyle.Secondary),
+      new ButtonBuilder().setCustomId('help_admin').setLabel('👑 Admin (3)').setStyle(ButtonStyle.Success)
     );
 
     const msg = await interaction.reply({ embeds: [embed], components: [row], flags: MessageFlags.Ephemeral, fetchReply: true });
     const collector = msg.createMessageComponentCollector({ time: 60_000 });
 
     collector.on('collect', async (i) => {
-      const cat = categories[i.values[0]];
+      const cat = categories[i.customId];
       if (!cat) return;
       const updated = new EmbedBuilder()
         .setColor(0x5865f2)
