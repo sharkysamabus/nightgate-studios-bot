@@ -245,7 +245,12 @@ module.exports = {
         id: '🎫 **Dukungan — NIGHTGATE STUDIOS**\nButuh bantuan? Klik **Open Ticket** untuk membuka tiket pribadi.',
         sv: '🎫 **Support — NIGHTGATE STUDIOS**\nBehöver du hjälp? Klicka på **Open Ticket** för att öppna en privat ticket.',
         el: '🎫 **Υποστήριξη — NIGHTGATE STUDIOS**\nΧρειάζεστε βοήθεια; Πατήστε **Open Ticket** για να ανοίξετε ένα ιδιωτικό ticket.',
-        uk: '🎫 **Підтримка — NIGHTGATE STUDIOS**\nПотрібна допомога? Натисніть **Open Ticket**, щоб відкрити приватний тікет.'
+        uk: '🎫 **Підтримка — NIGHTGATE STUDIOS**\nПотрібна допомога? Натисніть **Open Ticket**, щоб відкрити приватний тікет.',
+        vi: '🎫 **Hỗ trợ — NIGHTGATE STUDIOS**\nCần giúp đỡ? Nhấn **Open Ticket** để mở phiếu hỗ trợ riêng tư.',
+        th: '🎫 **ฝ่ายสนับสนุน — NIGHTGATE STUDIOS**\nต้องการความช่วยเหลือ? กด **Open Ticket** เพื่อเปิดตั๋วส่วนตัว',
+        tl: '🎫 **Suporta — NIGHTGATE STUDIOS**\nKailangan ng tulong? Pindutin ang **Open Ticket** para magbukas ng pribadong ticket.',
+        ms: '🎫 **Sokongan — NIGHTGATE STUDIOS**\nPerlukan bantuan? Klik **Open Ticket** untuk membuka tiket peribadi.',
+        fa: '🎫 **پشتیبانی — NIGHTGATE STUDIOS**\nنیاز به کمک دارید؟ برای باز کردن تیکت خصوصی روی **Open Ticket** کلیک کنید.'
       };
       const text = ticketText[lang];
       if (!text) return;
