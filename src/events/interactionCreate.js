@@ -424,6 +424,56 @@ module.exports = {
             { name: '4. Конструктивний фідбек', value: 'Описуйте ідеї та баги чітко й ввічливо.' },
             { name: '5. Правила Discord', value: 'Умови використання Discord діють завжди.' }
           ]
+        },
+        vi: {
+          title: '📜 NIGHTGATE STUDIOS — Nội quy máy chủ',
+          fields: [
+            { name: '1. Tôn trọng mọi người', value: 'Tôn trọng tất cả thành viên và nhà phát triển.' },
+            { name: '2. Đúng chủ đề kênh', value: 'Sử dụng từng kênh đúng mục đích.' },
+            { name: '3. Không spam / quảng cáo', value: 'Không spam hoặc quảng cáo khi chưa được phép.' },
+            { name: '4. Góp ý xây dựng', value: 'Chia sẻ ý tưởng và báo lỗi rõ ràng.' },
+            { name: '5. Tuân thủ Discord ToS', value: 'Luôn tuân thủ Điều khoản dịch vụ của Discord.' }
+          ]
+        },
+        th: {
+          title: '📜 NIGHTGATE STUDIOS — กฎของเซิร์ฟเวอร์',
+          fields: [
+            { name: '1. เคารพซึ่งกันและกัน', value: 'ปฏิบัติต่อสมาชิกและทีมพัฒนาด้วยความเคารพ' },
+            { name: '2. ใช้ห้องให้ตรงหัวข้อ', value: 'ใช้แต่ละห้องตามวัตถุประสงค์' },
+            { name: '3. ห้ามสแปมหรือโฆษณา', value: 'ห้ามสแปมหรือโปรโมตโดยไม่ได้รับอนุญาต' },
+            { name: '4. ข้อเสนอแนะเชิงสร้างสรรค์', value: 'แจ้งบั๊กและเสนอไอเดียอย่างชัดเจน' },
+            { name: '5. ปฏิบัติตามข้อกำหนด Discord', value: 'เคารพกฎของ Discord เสมอ' }
+          ]
+        },
+        tl: {
+          title: '📜 NIGHTGATE STUDIOS — Mga Patakaran',
+          fields: [
+            { name: '1. Maging magalang', value: 'Igalang ang lahat ng miyembro at developer.' },
+            { name: '2. Sumunod sa paksa ng channel', value: 'Gamitin ang bawat channel para sa layunin nito.' },
+            { name: '3. Walang spam o self-promo', value: 'Bawal ang spam o pag-advertise nang walang pahintulot.' },
+            { name: '4. Makabuluhang feedback', value: 'Maging malinaw sa mga ideya at bug report.' },
+            { name: '5. Sundin ang Discord ToS', value: 'Laging sundin ang patakaran ng Discord.' }
+          ]
+        },
+        ms: {
+          title: '📜 NIGHTGATE STUDIOS — Peraturan Pelayan',
+          fields: [
+            { name: '1. Hormat-menghormati', value: 'Hormati semua ahli dan pembangun.' },
+            { name: '2. Ikut topik saluran', value: 'Gunakan setiap saluran mengikut tujuannya.' },
+            { name: '3. Tiada spam atau iklan', value: 'Dilarang spam atau iklan tanpa kebenaran.' },
+            { name: '4. Maklum balas membina', value: 'Kongsi idea dan laporan pepijat dengan jelas.' },
+            { name: '5. Patuhi ToS Discord', value: 'Syarat Perkhidmatan Discord sentiasa terpakai.' }
+          ]
+        },
+        fa: {
+          title: '📜 NIGHTGATE STUDIOS — قوانین سرور',
+          fields: [
+            { name: '1. احترام متقابل', value: 'به همه اعضا و توسعه‌دهندگان احترام بگذارید.' },
+            { name: '2. رعایت موضوع کانال‌ها', value: 'از هر کانال برای هدف خودش استفاده کنید.' },
+            { name: '3. ممنوعیت اسپم و تبلیغات', value: 'اسپم و تبلیغ بدون اجازه ممنوع است.' },
+            { name: '4. بازخورد سازنده', value: 'ایده‌ها و گزارش باگ‌ها را واضح بیان کنید.' },
+            { name: '5. قوانین دیسکورد', value: 'همیشه از قوانین دیسکورد پیروی کنید.' }
+          ]
         }
       };
 
