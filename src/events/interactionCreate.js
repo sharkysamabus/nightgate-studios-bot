@@ -136,34 +136,67 @@ module.exports = {
 
     if (interaction.isStringSelectMenu() && interaction.customId === 'tv_lang') {
       const lang = interaction.values[0];
+      const jtcCh = interaction.guild.channels.cache.find((c) => c.name.includes('Join to Create'));
+      const jtcM = jtcCh ? `<#${jtcCh.id}>` : '#Join to Create';
+
+      if (lang === 'ar') {
+        const embed = new EmbedBuilder()
+          .setColor(0x5865f2)
+          .setTitle('🎛️ لوحة تحكم الرومات الصوتية')
+          .setDescription(`لإنشاء رومك الصوتي الخاص ادخل إلى ${jtcM}`)
+          .addFields(
+            { name: '🔒 قفل الروم', value: 'منع الآخرين من الدخول' },
+            { name: '🔓 فتح الروم', value: 'السماح للجميع بالدخول' },
+            { name: '✏️ تغيير الاسم', value: 'تعديل اسم رومك الصوتي' },
+            { name: '👥 تحديد العدد', value: 'ضبط الحد الأقصى للأعضاء من 0 إلى 99' },
+            { name: '👑 استلام الملكية', value: 'استلام الروم إذا غادر صاحبه' }
+          )
+          .setFooter({ text: 'NIGHTGATE STUDIOS • TempVoice' });
+        const arRow = new ActionRowBuilder().addComponents(
+          new ButtonBuilder().setCustomId('tv_lock').setLabel('قفل').setEmoji('🔒').setStyle(ButtonStyle.Secondary),
+          new ButtonBuilder().setCustomId('tv_unlock').setLabel('فتح').setEmoji('🔓').setStyle(ButtonStyle.Secondary),
+          new ButtonBuilder().setCustomId('tv_rename').setLabel('الاسم').setEmoji('✏️').setStyle(ButtonStyle.Primary),
+          new ButtonBuilder().setCustomId('tv_limit').setLabel('العدد').setEmoji('👥').setStyle(ButtonStyle.Primary),
+          new ButtonBuilder().setCustomId('tv_claim').setLabel('استلام').setEmoji('👑').setStyle(ButtonStyle.Success)
+        );
+        return interaction.reply({ embeds: [embed], components: [arRow], flags: MessageFlags.Ephemeral });
+      }
+
       const tvText = {
-        ar: '🎛️ **لوحة تحكم الرومات الصوتية — TempVoice**\nادخل إلى **➕・Join to Create** لإنشاء رومك الصوتي الخاص تلقائياً.\n🔒 **Lock:** قفل الروم\n🔓 **Unlock:** فتح الروم\n✏️ **Rename:** تغيير الاسم\n👥 **Limit:** تحديد العدد (0-99)\n👑 **Claim:** استلام الملكية إذا غادر صاحب الروم',
-        es: '🎛️ **Panel TempVoice**\nEntra a **➕・Join to Create** para crear tu sala de voz privada.\n🔒 Lock | 🔓 Unlock | ✏️ Rename | 👥 Limit | 👑 Claim',
-        fr: '🎛️ **Panneau TempVoice**\nRejoignez **➕・Join to Create** pour créer votre salon vocal privé.\n🔒 Lock | 🔓 Unlock | ✏️ Rename | 👥 Limit | 👑 Claim',
-        de: '🎛️ **TempVoice-Steuerung**\nBetritt **➕・Join to Create** für deinen eigenen Sprachkanal.\n🔒 Lock | 🔓 Unlock | ✏️ Rename | 👥 Limit | 👑 Claim',
-        tr: '🎛️ **TempVoice Kontrol Paneli**\nÖzel ses odanızı oluşturmak için **➕・Join to Create** kanalına katılın.\n🔒 Lock | 🔓 Unlock | ✏️ Rename | 👥 Limit | 👑 Claim',
-        ja: '🎛️ **TempVoice コントロールパネル**\n**➕・Join to Create** に入ると専用のボイスチャンネルが作成されます。\n🔒 Lock | 🔓 Unlock | ✏️ Rename | 👥 Limit | 👑 Claim',
-        pt: '🎛️ **Painel TempVoice**\nEntre em **➕・Join to Create** para criar sua sala de voz privada.\n🔒 Lock | 🔓 Unlock | ✏️ Rename | 👥 Limit | 👑 Claim',
-        ru: '🎛️ **Панель TempVoice**\nЗайдите в **➕・Join to Create**, чтобы создать свой голосовой канал.\n🔒 Lock | 🔓 Unlock | ✏️ Rename | 👥 Limit | 👑 Claim',
-        ko: '🎛️ **TempVoice 제어판**\n**➕・Join to Create**에 입장하면 나만의 음성 채널이 생성됩니다.\n🔒 Lock | 🔓 Unlock | ✏️ Rename | 👥 Limit | 👑 Claim',
-        zh: '🎛️ **TempVoice 控制面板**\n加入 **➕・Join to Create** 即可自动创建专属语音频道。\n🔒 Lock | 🔓 Unlock | ✏️ Rename | 👥 Limit | 👑 Claim',
-        it: '🎛️ **Pannello TempVoice**\nEntra in **➕・Join to Create** per creare il tuo canale vocale privato.\n🔒 Lock | 🔓 Unlock | ✏️ Rename | 👥 Limit | 👑 Claim',
-        nl: '🎛️ **TempVoice Paneel**\nGa naar **➕・Join to Create** om je eigen spraakkanaal te maken.\n🔒 Lock | 🔓 Unlock | ✏️ Rename | 👥 Limit | 👑 Claim',
-        pl: '🎛️ **Panel TempVoice**\nWejdź do **➕・Join to Create**, aby utworzyć prywatny kanał głosowy.\n🔒 Lock | 🔓 Unlock | ✏️ Rename | 👥 Limit | 👑 Claim',
-        hi: '🎛️ **TempVoice कंट्रोल पैनल**\nअपना निजी वॉइस चैनल बनाने के लिए **➕・Join to Create** से जुड़ें।\n🔒 Lock | 🔓 Unlock | ✏️ Rename | 👥 Limit | 👑 Claim',
-        id: '🎛️ **Panel TempVoice**\nMasuk ke **➕・Join to Create** untuk membuat ruang suara pribadimu.\n🔒 Lock | 🔓 Unlock | ✏️ Rename | 👥 Limit | 👑 Claim',
-        sv: '🎛️ **TempVoice-panel**\nGå med i **➕・Join to Create** för att skapa ditt eget röstkanal.\n🔒 Lock | 🔓 Unlock | ✏️ Rename | 👥 Limit | 👑 Claim',
-        el: '🎛️ **Πίνακας TempVoice**\nΜπείτε στο **➕・Join to Create** για να δημιουργήσετε το δικό σας κανάλι.\n🔒 Lock | 🔓 Unlock | ✏️ Rename | 👥 Limit | 👑 Claim',
-        uk: '🎛️ **Панель TempVoice**\nЗайдіть у **➕・Join to Create**, щоб створити власний голосовий канал.\n🔒 Lock | 🔓 Unlock | ✏️ Rename | 👥 Limit | 👑 Claim',
-        vi: '🎛️ **Bảng điều khiển TempVoice**\nTham gia **➕・Join to Create** để tự tạo phòng thoại riêng.\n🔒 Lock | 🔓 Unlock | ✏️ Rename | 👥 Limit | 👑 Claim',
-        th: '🎛️ **แผงควบคุม TempVoice**\nเข้าห้อง **➕・Join to Create** เพื่อสร้างห้องเสียงส่วนตัว\n🔒 Lock | 🔓 Unlock | ✏️ Rename | 👥 Limit | 👑 Claim',
-        tl: '🎛️ **TempVoice Control Panel**\nSumali sa **➕・Join to Create** para gumawa ng sarili mong voice channel.\n🔒 Lock | 🔓 Unlock | ✏️ Rename | 👥 Limit | 👑 Claim',
-        ms: '🎛️ **Panel TempVoice**\nSertai **➕・Join to Create** untuk buat saluran suara peribadi.\n🔒 Lock | 🔓 Unlock | ✏️ Rename | 👥 Limit | 👑 Claim',
-        fa: '🎛️ **پنل کنترل TempVoice**\nبرای ساخت کانال صوتی خصوصی وارد **➕・Join to Create** شوید.\n🔒 Lock | 🔓 Unlock | ✏️ Rename | 👥 Limit | 👑 Claim'
+        es: `🎛️ **Panel TempVoice**\nEntra a ${jtcM} para crear tu sala de voz privada`,
+        fr: `🎛️ **Panneau TempVoice**\nRejoignez ${jtcM} pour créer votre salon vocal privé`,
+        de: `🎛️ **TempVoice-Steuerung**\nBetritt ${jtcM} für deinen eigenen Sprachkanal`,
+        tr: `🎛️ **TempVoice Kontrol Paneli**\nÖzel ses odanızı oluşturmak için ${jtcM} kanalına katılın`,
+        ja: `🎛️ **TempVoice コントロールパネル**\n${jtcM} に入ると専用のボイスチャンネルが作成されます`,
+        pt: `🎛️ **Painel TempVoice**\nEntre em ${jtcM} para criar sua sala de voz privada`,
+        ru: `🎛️ **Панель TempVoice**\nЗайдите в ${jtcM}, чтобы создать свой голосовой канал`,
+        ko: `🎛️ **TempVoice 제어판**\n${jtcM} 에 입장하면 나만의 음성 채널이 생성됩니다`,
+        zh: `🎛️ **TempVoice 控制面板**\n加入 ${jtcM} 即可自动创建专属语音频道`,
+        it: `🎛️ **Pannello TempVoice**\nEntra in ${jtcM} per creare il tuo canale vocale privato`,
+        nl: `🎛️ **TempVoice Paneel**\nGa naar ${jtcM} om je eigen spraakkanaal te maken`,
+        pl: `🎛️ **Panel TempVoice**\nWejdź do ${jtcM}, aby utworzyć prywatny kanał głosowy`,
+        hi: `🎛️ **TempVoice कंट्रोल पैनल**\nअपना निजी वॉइस चैनल बनाने के लिए ${jtcM} से जुड़ें`,
+        id: `🎛️ **Panel TempVoice**\nMasuk ke ${jtcM} untuk membuat ruang suara pribadimu`,
+        sv: `🎛️ **TempVoice-panel**\nGå med i ${jtcM} för att skapa din egen röstkanal`,
+        el: `🎛️ **Πίνακας TempVoice**\nΜπείτε στο ${jtcM} για να δημιουργήσετε το δικό σας κανάλι`,
+        uk: `🎛️ **Панель TempVoice**\nЗайдіть у ${jtcM}, щоб створити власний голосовий канал`,
+        vi: `🎛️ **Bảng điều khiển TempVoice**\nTham gia ${jtcM} để tự tạo phòng thoại riêng`,
+        th: `🎛️ **แผงควบคุม TempVoice**\nเข้าห้อง ${jtcM} เพื่อสร้างห้องเสียงส่วนตัว`,
+        tl: `🎛️ **TempVoice Control Panel**\nSumali sa ${jtcM} para gumawa ng sarili mong voice channel`,
+        ms: `🎛️ **Panel TempVoice**\nSertai ${jtcM} untuk buat saluran suara peribadi`,
+        fa: `🎛️ **پنل کنترل TempVoice**\nبرای ساخت کانال صوتی خصوصی وارد ${jtcM} شوید`
       };
       const text = tvText[lang];
       if (!text) return;
-      return interaction.reply({ content: text, flags: MessageFlags.Ephemeral });
+      const embed = new EmbedBuilder().setColor(0x5865f2).setDescription(text).setFooter({ text: 'NIGHTGATE STUDIOS • TempVoice' });
+      const row = new ActionRowBuilder().addComponents(
+        new ButtonBuilder().setCustomId('tv_lock').setLabel('Lock').setEmoji('🔒').setStyle(ButtonStyle.Secondary),
+        new ButtonBuilder().setCustomId('tv_unlock').setLabel('Unlock').setEmoji('🔓').setStyle(ButtonStyle.Secondary),
+        new ButtonBuilder().setCustomId('tv_rename').setLabel('Rename').setEmoji('✏️').setStyle(ButtonStyle.Primary),
+        new ButtonBuilder().setCustomId('tv_limit').setLabel('Limit').setEmoji('👥').setStyle(ButtonStyle.Primary),
+        new ButtonBuilder().setCustomId('tv_claim').setLabel('Claim').setEmoji('👑').setStyle(ButtonStyle.Success)
+      );
+      return interaction.reply({ embeds: [embed], components: [row], flags: MessageFlags.Ephemeral });
     }
 
     if (interaction.isStringSelectMenu() && interaction.customId === 'roles_lang') {
