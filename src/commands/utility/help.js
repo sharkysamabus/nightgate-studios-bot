@@ -80,7 +80,7 @@ module.exports = {
     const embed = new EmbedBuilder()
       .setColor(0xf5a623)
       .setTitle(t.title)
-      .setDescription(`${t.desc}\n*(Right-click any message → **Apps → Report Message**)*`)
+      .setDescription(t.desc)
       .setFooter({ text: 'NIGHTGATE STUDIOS Bot' });
 
     const row = new ActionRowBuilder().addComponents(

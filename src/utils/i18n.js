@@ -1,6 +1,6 @@
 const helpStrings = {
   en: { title: '📖 NIGHTGATE STUDIOS — Help Center', desc: 'Click a category below to view all available commands!', util: '🛠️ Utility (9)', mod: '🔨 Moderation (7)', admin: '👑 Admin (3)' },
-  ar: { title: '📖 NIGHTGATE STUDIOS — مركز المساعدة', desc: 'اضغط على أحد الأقسام بالأسفل لعرض جميع الأوامر المتاحة!', util: '🛠️ عامة (9)', mod: '🔨 إشراف (7)', admin: '👑 إدارة (3)' },
+  ar: { title: '📖 NIGHTGATE STUDIOS — مركز المساعدة', desc: 'اضغط على أحد الأقسام بالأسفل لعرض جميع الأوامر المتاحة.\nللإبلاغ عن أي رسالة: اضغط بالزر الأيمن ← Apps ← Report Message', util: '🛠️ عامة (9)', mod: '🔨 إشراف (7)', admin: '👑 إدارة (3)' },
   es: { title: '📖 NIGHTGATE STUDIOS — Ayuda', desc: '¡Haz clic en una categoría para ver los comandos disponibles!', util: '🛠️ Utilidad (9)', mod: '🔨 Moderación (7)', admin: '👑 Admin (3)' },
   fr: { title: '📖 NIGHTGATE STUDIOS — Aide', desc: 'Cliquez sur une catégorie pour voir les commandes disponibles !', util: '🛠️ Utilité (9)', mod: '🔨 Modération (7)', admin: '👑 Admin (3)' },
   de: { title: '📖 NIGHTGATE STUDIOS — Hilfe', desc: 'Klicke auf eine Kategorie, um alle Befehle zu sehen!', util: '🛠️ Tools (9)', mod: '🔨 Moderation (7)', admin: '👑 Admin (3)' },
