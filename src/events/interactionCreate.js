@@ -142,11 +142,38 @@ module.exports = {
           .setColor(0x5865f2)
           .setTitle('🏅 دليل الرتب والمزايا')
           .addFields(
-            { name: '👑 القيادة', value: `${rl('Founder')}\n${rl('Co-Founder')}\n${rl('Studio Manager')}` },
-            { name: '🛡️ الإدارة والإشراف', value: `${rl('Admin')}\n${rl('Moderator')}` },
-            { name: '💻 فريق التطوير', value: `${rl('Developer')}\n${rl('Artist')}` },
-            { name: '⭐ الداعمون والمميزون', value: `${rl('Playtester')}\n${rl('VIP')}` },
-            { name: '🌐 المجتمع والنظام', value: `${rl('EtherWrath')}\n${rl('Member')}\n${rl('Bots')}` }
+            {
+              name: '👑 القيادة',
+              value:
+                `${rl('Founder')}\nمؤسس الاستديو وقائد السيرفر بصلاحيات كاملة\n` +
+                `${rl('Co-Founder')}\nمساعد القائد والإدارة العليا بصلاحيات كاملة\n` +
+                `${rl('Studio Manager')}\nمدير الاستديو للمساعدة في إدارة الرومات والرتب والمشرفين`
+            },
+            {
+              name: '🛡️ الإدارة والإشراف',
+              value:
+                `${rl('Admin')}\nمسؤولو السيرفر بصلاحيات كاملة\n` +
+                `${rl('Moderator')}\nمشرفو الحماية والطرد والحظر وتنظيم الشات`
+            },
+            {
+              name: '💻 فريق التطوير',
+              value:
+                `${rl('Developer')}\nمطورو الألعاب والبوت في الاستديو\n` +
+                `${rl('Artist')}\nالمصممون والفنانون في الفريق`
+            },
+            {
+              name: '⭐ الداعمون والمميزون',
+              value:
+                `${rl('Playtester')}\nرتبة حصرية لداعمي السيرفر لتجربة الألعاب مبكراً\n` +
+                `${rl('VIP')}\nالداعمون المميزون بصلاحيات الصور والملفات والإيموجي الخارجية`
+            },
+            {
+              name: '🌐 المجتمع والنظام',
+              value:
+                `${rl('EtherWrath')}\nتفتح جميع رومات لعبة غضب الأثير\n` +
+                `${rl('Member')}\nالرتبة الأساسية لجميع أعضاء السيرفر\n` +
+                `${rl('Bots')}\nالبوتات الرسمية للسيرفر`
+            }
           )
           .setFooter({ text: 'NIGHTGATE STUDIOS • Roles Guide' });
         return interaction.reply({ embeds: [embed], flags: MessageFlags.Ephemeral });
