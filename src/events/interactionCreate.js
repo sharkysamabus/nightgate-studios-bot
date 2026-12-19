@@ -227,34 +227,56 @@ module.exports = {
 
     if (interaction.isStringSelectMenu() && interaction.customId === 'ticket_lang') {
       const lang = interaction.values[0];
+      const rulesCh = interaction.guild.channels.cache.find((c) => c.name.includes('rules'));
+      const bugCh = interaction.guild.channels.cache.find((c) => c.name.includes('bug-reports'));
+      const ewBugCh = interaction.guild.channels.cache.find((c) => c.name.includes('etherwrath-bugs'));
+      const rM = rulesCh ? `<#${rulesCh.id}>` : '#rules';
+      const bM = bugCh ? `<#${bugCh.id}>` : '#bug-reports';
+      const eM = ewBugCh ? `<#${ewBugCh.id}>` : '#etherwrath-bugs';
+
+      if (lang === 'ar') {
+        const embed = new EmbedBuilder()
+          .setColor(0xf5a623)
+          .setTitle('🎫 الدعم الفني والتذاكر')
+          .setDescription('هل تحتاج مساعدة أو تريد الإبلاغ عن ثغرة أمنية خطيرة أو التواصل مع فريق الاستديو\nاضغط على زر فتح التذكرة بالأعلى لإنشاء روم دعم خاص *(يتم حفظ المحادثة تلقائياً)*')
+          .addFields(
+            { name: '📌 قبل فتح التذكرة', value: `• راجع ${rM} والأسئلة الشائعة أولاً\n• لبلاغات الأخطاء العادية استخدم ${bM}\n• لبلاغات أخطاء اللعبة استخدم ${eM}` }
+          )
+          .setFooter({ text: 'NIGHTGATE STUDIOS • الدعم الفني' });
+        return interaction.reply({ embeds: [embed], flags: MessageFlags.Ephemeral });
+      }
+
       const ticketText = {
-        ar: '🎫 **الدعم الفني**\nهل تحتاج مساعدة أو تريد التواصل مع الفريق؟ اضغط على زر فتح التذكرة بالأعلى',
-        es: '🎫 **Soporte — NIGHTGATE STUDIOS**\n¿Necesitas ayuda o quieres contactar al equipo? Haz clic en **Open Ticket** para abrir un ticket privado.',
-        fr: '🎫 **Support — NIGHTGATE STUDIOS**\nBesoin d’aide ou de contacter l’équipe ? Cliquez sur **Open Ticket** pour ouvrir un ticket privé.',
-        de: '🎫 **Support — NIGHTGATE STUDIOS**\nBrauchst du Hilfe? Klicke auf **Open Ticket**, um ein privates Support-Ticket zu öffnen.',
-        tr: '🎫 **Destek — NIGHTGATE STUDIOS**\nYardıma mı ihtiyacınız var? Özel destek talebi açmak için **Open Ticket** butonuna tıklayın.',
-        ja: '🎫 **サポート — NIGHTGATE STUDIOS**\nお困りですか？**Open Ticket** ボタンを押して専用チケットを開いてください。',
-        pt: '🎫 **Suporte — NIGHTGATE STUDIOS**\nPrecisa de ajuda? Clique em **Open Ticket** para abrir um ticket privado.',
-        ru: '🎫 **Поддержка — NIGHTGATE STUDIOS**\nНужна помощь? Нажмите **Open Ticket**, чтобы открыть приватный тикет.',
-        ko: '🎫 **지원 — NIGHTGATE STUDIOS**\n도움이 필요하신가요? **Open Ticket** 버튼을 눌러 비공개 티켓을 여세요.',
-        zh: '🎫 **支持 — NIGHTGATE STUDIOS**\n需要帮助吗？点击 **Open Ticket** 按钮开启私人工单。',
-        it: '🎫 **Supporto — NIGHTGATE STUDIOS**\nHai bisogno di aiuto? Clicca **Open Ticket** per aprire un ticket privato.',
-        nl: '🎫 **Ondersteuning — NIGHTGATE STUDIOS**\nHulp nodig? Klik op **Open Ticket** om een privé-ticket te openen.',
-        pl: '🎫 **Wsparcie — NIGHTGATE STUDIOS**\nPotrzebujesz pomocy? Kliknij **Open Ticket**, aby otworzyć prywatny bilet.',
-        hi: '🎫 **सहायता — NIGHTGATE STUDIOS**\nमदद चाहिए? निजी टिकट खोलने के लिए **Open Ticket** पर क्लिक करें।',
-        id: '🎫 **Dukungan — NIGHTGATE STUDIOS**\nButuh bantuan? Klik **Open Ticket** untuk membuka tiket pribadi.',
-        sv: '🎫 **Support — NIGHTGATE STUDIOS**\nBehöver du hjälp? Klicka på **Open Ticket** för att öppna en privat ticket.',
-        el: '🎫 **Υποστήριξη — NIGHTGATE STUDIOS**\nΧρειάζεστε βοήθεια; Πατήστε **Open Ticket** για να ανοίξετε ένα ιδιωτικό ticket.',
-        uk: '🎫 **Підтримка — NIGHTGATE STUDIOS**\nПотрібна допомога? Натисніть **Open Ticket**, щоб відкрити приватний тікет.',
-        vi: '🎫 **Hỗ trợ — NIGHTGATE STUDIOS**\nCần giúp đỡ? Nhấn **Open Ticket** để mở phiếu hỗ trợ riêng tư.',
-        th: '🎫 **ฝ่ายสนับสนุน — NIGHTGATE STUDIOS**\nต้องการความช่วยเหลือ? กด **Open Ticket** เพื่อเปิดตั๋วส่วนตัว',
-        tl: '🎫 **Suporta — NIGHTGATE STUDIOS**\nKailangan ng tulong? Pindutin ang **Open Ticket** para magbukas ng pribadong ticket.',
-        ms: '🎫 **Sokongan — NIGHTGATE STUDIOS**\nPerlukan bantuan? Klik **Open Ticket** untuk membuka tiket peribadi.',
-        fa: '🎫 **پشتیبانی — NIGHTGATE STUDIOS**\nنیاز به کمک دارید؟ برای باز کردن تیکت خصوصی روی **Open Ticket** کلیک کنید.'
+        es: `🎫 **Soporte y Tickets**\n¿Necesitas ayuda o contactar al equipo? Haz clic en **Open Ticket** arriba.\n• Revisa ${rM} y \`/faq\` primero\n• Bugs: ${bM} / ${eM}`,
+        fr: `🎫 **Support & Tickets**\nBesoin d’aide ? Cliquez sur **Open Ticket** ci-dessus.\n• Consultez ${rM} et \`/faq\`\n• Bugs : ${bM} / ${eM}`,
+        de: `🎫 **Support & Tickets**\nBrauchst du Hilfe? Klicke oben auf **Open Ticket**.\n• Lies zuerst ${rM} und \`/faq\`\n• Bugs: ${bM} / ${eM}`,
+        tr: `🎫 **Destek & Ticket**\nYardıma mı ihtiyacınız var? Yukarıdaki **Open Ticket** butonuna tıklayın.\n• Önce ${rM} ve \`/faq\` kontrol edin\n• Hatalar: ${bM} / ${eM}`,
+        ja: `🎫 **サポート＆チケット**\nお困りですか？上の **Open Ticket** ボタンを押してください。\n• 先に ${rM} と \`/faq\` を確認\n• バグ報告: ${bM} / ${eM}`,
+        pt: `🎫 **Suporte e Tickets**\nPrecisa de ajuda? Clique em **Open Ticket** acima.\n• Veja ${rM} e \`/faq\`\n• Bugs: ${bM} / ${eM}`,
+        ru: `🎫 **Поддержка и тикеты**\nНужна помощь? Нажмите **Open Ticket** выше.\n• Сначала проверьте ${rM} и \`/faq\`\n• Баги: ${bM} / ${eM}`,
+        ko: `🎫 **지원 및 티켓**\n도움이 필요하신가요? 위의 **Open Ticket** 버튼을 누르세요.\n• 먼저 ${rM} 와 \`/faq\` 확인\n• 버그: ${bM} / ${eM}`,
+        zh: `🎫 **支持与工单**\n需要帮助吗？点击上方 **Open Ticket** 开启私人工单。\n• 先查看 ${rM} 与 \`/faq\`\n• 反馈 Bug：${bM} / ${eM}`,
+        it: `🎫 **Supporto e Ticket**\nHai bisogno di aiuto? Clicca **Open Ticket** sopra.\n• Controlla ${rM} e \`/faq\`\n• Bug: ${bM} / ${eM}`,
+        nl: `🎫 **Ondersteuning & Tickets**\nHulp nodig? Klik hierboven op **Open Ticket**.\n• Bekijk ${rM} en \`/faq\`\n• Bugs: ${bM} / ${eM}`,
+        pl: `🎫 **Wsparcie i Bilety**\nPotrzebujesz pomocy? Kliknij **Open Ticket** powyżej.\n• Sprawdź ${rM} i \`/faq\`\n• Błędy: ${bM} / ${eM}`,
+        hi: `🎫 **सहायता और टिकट**\nमदद चाहिए? ऊपर **Open Ticket** पर क्लिक करें।\n• पहले ${rM} और \`/faq\` देखें\n• बग: ${bM} / ${eM}`,
+        id: `🎫 **Dukungan & Tiket**\nButuh bantuan? Klik **Open Ticket** di atas.\n• Cek ${rM} dan \`/faq\`\n• Bug: ${bM} / ${eM}`,
+        sv: `🎫 **Support & Tickets**\nBehöver du hjälp? Klicka på **Open Ticket** ovan.\n• Läs ${rM} och \`/faq\`\n• Buggar: ${bM} / ${eM}`,
+        el: `🎫 **Υποστήριξη & Tickets**\nΧρειάζεστε βοήθεια; Πατήστε **Open Ticket** παραπάνω.\n• Δείτε ${rM} και \`/faq\`\n• Bugs: ${bM} / ${eM}`,
+        uk: `🎫 **Підтримка і тікети**\nПотрібна допомога? Натисніть **Open Ticket** вище.\n• Спочатку перевірте ${rM} та \`/faq\`\n• Баги: ${bM} / ${eM}`,
+        vi: `🎫 **Hỗ trợ & Phiếu**\nCần giúp đỡ? Nhấn **Open Ticket** ở trên.\n• Xem ${rM} và \`/faq\`\n• Lỗi: ${bM} / ${eM}`,
+        th: `🎫 **ฝ่ายสนับสนุนและตั๋ว**\nต้องการความช่วยเหลือ? กด **Open Ticket** ด้านบน\n• ดู ${rM} และ \`/faq\`\n• แจ้งบั๊ก: ${bM} / ${eM}`,
+        tl: `🎫 **Suporta at Tickets**\nKailangan ng tulong? Pindutin ang **Open Ticket** sa itaas.\n• Tingnan ang ${rM} at \`/faq\`\n• Bugs: ${bM} / ${eM}`,
+        ms: `🎫 **Sokongan & Tiket**\nPerlukan bantuan? Klik **Open Ticket** di atas.\n• Semak ${rM} dan \`/faq\`\n• Pepijat: ${bM} / ${eM}`,
+        fa: `🎫 **پشتیبانی و تیکت**\nنیاز به کمک دارید؟ روی **Open Ticket** در بالا کلیک کنید.\n• ابتدا ${rM} و \`/faq\` را ببینید\n• باگ‌ها: ${bM} / ${eM}`
       };
       const text = ticketText[lang];
       if (!text) return;
-      return interaction.reply({ content: text, flags: MessageFlags.Ephemeral });
+      const embed = new EmbedBuilder()
+        .setColor(0xf5a623)
+        .setDescription(text)
+        .setFooter({ text: 'NIGHTGATE STUDIOS • Support System' });
+      return interaction.reply({ embeds: [embed], flags: MessageFlags.Ephemeral });
     }
 
     if (interaction.isStringSelectMenu() && interaction.customId === 'rules_lang') {
@@ -691,10 +713,10 @@ module.exports = {
         const embed = new EmbedBuilder()
           .setColor(0xf5a623)
           .setTitle('🎫 NIGHTGATE STUDIOS — Support Ticket')
-          .setDescription(`Welcome ${interaction.user}! Please describe your issue or question and our team will assist you shortly.\nأهلاً بك! اشرح مشكلتك أو استفسارك وسيرد عليك الفريق قريباً.`)
+          .setDescription(`Welcome ${interaction.user}! Please describe your issue or question and our team will assist you shortly.`)
           .setTimestamp();
         const closeRow = new ActionRowBuilder().addComponents(
-          new ButtonBuilder().setCustomId('close_ticket').setLabel('🔒 Close Ticket | إغلاق التذكرة').setStyle(ButtonStyle.Danger)
+          new ButtonBuilder().setCustomId('close_ticket').setLabel('🔒 Close Ticket').setStyle(ButtonStyle.Danger)
         );
         await ticketChannel.send({ content: `${interaction.user}`, embeds: [embed], components: [closeRow] });
         return interaction.reply({ content: `Ticket created: ${ticketChannel}`, flags: MessageFlags.Ephemeral });
