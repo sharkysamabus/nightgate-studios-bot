@@ -14,7 +14,6 @@ const categories = {
     description:
       '**/ping** — Check bot & Discord API latency\n' +
       '**/studio** — Display info about NIGHTGATE STUDIOS\n' +
-      '**/roadmap** — View the EtherWrath development roadmap\n' +
       '**/faq** — Frequently asked questions\n' +
       '**/serverinfo** — Display server statistics\n' +
       '**/userinfo** — Display details about a member\n' +
@@ -48,7 +47,6 @@ const categoriesAr = {
     fields: [
       { name: '/ping', value: 'فحص سرعة استجابة البوت' },
       { name: '/studio', value: 'عرض معلومات عن الاستديو' },
-      { name: '/roadmap', value: 'عرض مراحل تطوير اللعبة' },
       { name: '/faq', value: 'الأسئلة الشائعة' },
       { name: '/serverinfo', value: 'عرض إحصائيات السيرفر' },
       { name: '/userinfo', value: 'عرض تفاصيل أي عضو' },
