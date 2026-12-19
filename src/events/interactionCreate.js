@@ -181,7 +181,12 @@ module.exports = {
         id: '🎭 **Peran & Bahasa — NIGHTGATE STUDIOS**\nKamu bisa mengubah bahasa dan channel game kapan saja di **Channels & Roles** di bagian atas server.',
         sv: '🎭 **Roller & Språk — NIGHTGATE STUDIOS**\nDu kan ändra språk och spelkanaler när som helst via **Channels & Roles** högst upp på servern.',
         el: '🎭 **Ρόλοι & Γλώσσες — NIGHTGATE STUDIOS**\nΜπορείτε να αλλάξετε γλώσσες και κανάλια παιχνιδιών από το **Channels & Roles** στην κορυφή.',
-        uk: '🎭 **Ролі та мови — NIGHTGATE STUDIOS**\nВи можете змінити мови та ігрові канали у розділі **Channels & Roles** угорі сервера.'
+        uk: '🎭 **Ролі та мови — NIGHTGATE STUDIOS**\nВи можете змінити мови та ігрові канали у розділі **Channels & Roles** угорі сервера.',
+        vi: '🎭 **Vai trò & Ngôn ngữ — NIGHTGATE STUDIOS**\nBạn có thể thay đổi ngôn ngữ và kênh game tại **Channels & Roles** ở đầu máy chủ.',
+        th: '🎭 **ยศและภาษา — NIGHTGATE STUDIOS**\nคุณสามารถเปลี่ยนภาษาและห้องเกมได้ที่ **Channels & Roles** ด้านบนสุดของเซิร์ฟเวอร์',
+        tl: '🎭 **Mga Role at Wika — NIGHTGATE STUDIOS**\nMaaari mong palitan ang iyong wika at game channels sa **Channels & Roles** sa itaas ng server.',
+        ms: '🎭 **Peranan & Bahasa — NIGHTGATE STUDIOS**\nAnda boleh tukar bahasa dan saluran permainan di **Channels & Roles** di bahagian atas pelayan.',
+        fa: '🎭 **نقش‌ها و زبان‌ها — NIGHTGATE STUDIOS**\nمی‌توانید زبان‌ها و کانال‌های بازی را از بخش **Channels & Roles** در بالای سرور تغییر دهید.'
       };
       const text = rolesText[lang];
       if (!text) return;
