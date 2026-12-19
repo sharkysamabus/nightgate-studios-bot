@@ -126,12 +126,42 @@ module.exports = {
         const embed = new EmbedBuilder()
           .setColor(0xf5a623)
           .setTitle('🏰 حول استديو نايت جيت')
-          .setDescription('أهلاً بكم في السيرفر الرسمي للاستديو\nاستخدم الروابط بالأسفل للتنقل في السيرفر')
+          .setDescription('أهلاً بكم في السيرفر الرسمي لاستديو تطوير الألعاب\nاستخدم الروابط بالأسفل للتنقل في جميع أقسام السيرفر')
           .addFields(
-            { name: '📌 المعلومات', value: `${ch('announcements')}\n${ch('rules')}\n${ch('welcome')}\n${ch('roles')}\n${ch('roles-info')}` },
-            { name: '⚔️ غضب الأثير', value: `${ch('etherwrath-news')} • ${ch('etherwrath-chat')}\n${ch('etherwrath-ideas')} • ${ch('etherwrath-bugs')}` },
-            { name: '🎮 الاستديو والدعم', value: `${ch('dev-updates')}\n${ch('bug-reports')}\n${ch('support-tickets')}` },
-            { name: '💬 المجتمع والصوتيات', value: `${ch('general-chat')} • ${ch('showcase')} • ${ch('suggestions')}\n${ch('bot-commands')} • ${ch('boosters')} • ${ch('voice-control')}` }
+            {
+              name: '📌 المعلومات',
+              value:
+                `${ch('announcements')}\nالإعلانات والأخبار الرسمية\n` +
+                `${ch('rules')}\nقوانين السيرفر بجميع اللغات\n` +
+                `${ch('welcome')}\nالترحيب بالأعضاء الجدد\n` +
+                `${ch('roles')}\nتخصيص الرتب واللغات\n` +
+                `${ch('roles-info')}\nدليل الرتب والمزايا الكامل`
+            },
+            {
+              name: '⚔️ غضب الأثير',
+              value:
+                `${ch('etherwrath-news')}\nأخبار وتحديثات اللعبة\n` +
+                `${ch('etherwrath-chat')}\nنقاش عام حول اللعبة\n` +
+                `${ch('etherwrath-ideas')}\nاقتراحات وأفكار لتطوير اللعبة\n` +
+                `${ch('etherwrath-bugs')}\nالإبلاغ عن أخطاء ومشاكل اللعبة`
+            },
+            {
+              name: '🎮 الاستديو والدعم',
+              value:
+                `${ch('dev-updates')}\nتحديثات التطوير وكواليس العمل\n` +
+                `${ch('bug-reports')}\nالإبلاغ عن الأخطاء التقنية\n` +
+                `${ch('support-tickets')}\nفتح تذكرة دعم خاصة مع الفريق`
+            },
+            {
+              name: '💬 المجتمع والصوتيات',
+              value:
+                `${ch('general-chat')}\nالدردشة العامة للمجتمع\n` +
+                `${ch('showcase')}\nمشاركة التصاميم ولقطات اللعب\n` +
+                `${ch('suggestions')}\nاقتراحات تطوير الاستديو والسيرفر\n` +
+                `${ch('bot-commands')}\nاستخدام أوامر البوت\n` +
+                `${ch('boosters')}\nمزايا داعمي السيرفر\n` +
+                `${ch('voice-control')}\nالتحكم بالرومات الصوتية المؤقتة`
+            }
           )
           .setFooter({ text: 'NIGHTGATE STUDIOS • Server Directory' });
         return interaction.reply({ embeds: [embed], flags: MessageFlags.Ephemeral });
