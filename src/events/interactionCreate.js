@@ -47,6 +47,33 @@ module.exports = {
       });
     }
 
+    if (interaction.isStringSelectMenu() && interaction.customId === 'roles_lang') {
+      const lang = interaction.values[0];
+      const rolesText = {
+        ar: '🎭 **الرتب واللغات — NIGHTGATE STUDIOS**\nيمكنك تعديل لغاتك وقنوات الألعاب في أي وقت من قسم **Channels & Roles** في أعلى السيرفر، أو اضغط على زر **EtherWrath** لفتح رومات اللعبة.',
+        es: '🎭 **Roles e Idiomas — NIGHTGATE STUDIOS**\nPuedes cambiar tus idiomas y canales de juegos en **Channels & Roles** arriba del servidor, o pulsar el botón **EtherWrath**.',
+        fr: '🎭 **Rôles et Langues — NIGHTGATE STUDIOS**\nVous pouvez modifier vos langues et salons de jeux dans **Channels & Roles** en haut du serveur.',
+        de: '🎭 **Rollen & Sprachen — NIGHTGATE STUDIOS**\nDu kannst deine Sprachen und Spielkanäle jederzeit oben unter **Channels & Roles** anpassen.',
+        tr: '🎭 **Roller ve Diller — NIGHTGATE STUDIOS**\nDillerinizi ve oyun kanallarınızı istediğiniz zaman sunucunun üstündeki **Channels & Roles** bölümünden değiştirebilirsiniz.',
+        ja: '🎭 **ロールと言語 — NIGHTGATE STUDIOS**\nサーバー上部の **Channels & Roles** からいつでも言語やゲームチャンネルを変更できます。',
+        pt: '🎭 **Cargos e Idiomas — NIGHTGATE STUDIOS**\nVocê pode alterar seus idiomas e canais de jogos em **Channels & Roles** no topo do servidor.',
+        ru: '🎭 **Роли и языки — NIGHTGATE STUDIOS**\nВы можете изменить языки и игровые каналы в разделе **Channels & Roles** вверху сервера.',
+        ko: '🎭 **역할 및 언어 — NIGHTGATE STUDIOS**\n서버 상단의 **Channels & Roles**에서 언제든지 언어와 게임 채널을 변경할 수 있습니다.',
+        zh: '🎭 **身份组与语言 — NIGHTGATE STUDIOS**\n你可以随时在服务器顶部的 **Channels & Roles** 中更改语言和游戏频道。',
+        it: '🎭 **Ruoli e Lingue — NIGHTGATE STUDIOS**\nPuoi modificare lingue e canali di gioco in **Channels & Roles** in cima al server.',
+        nl: '🎭 **Rollen & Talen — NIGHTGATE STUDIOS**\nJe kunt je talen en gamekanalen altijd aanpassen via **Channels & Roles** bovenaan de server.',
+        pl: '🎭 **Role i Języki — NIGHTGATE STUDIOS**\nMożesz zmienić swoje języki i kanały gier w **Channels & Roles** na górze serwera.',
+        hi: '🎭 **रोल्स और भाषाएँ — NIGHTGATE STUDIOS**\nआप सर्वर के ऊपर **Channels & Roles** से अपनी भाषा और गेम चैनल कभी भी बदल सकते हैं।',
+        id: '🎭 **Peran & Bahasa — NIGHTGATE STUDIOS**\nKamu bisa mengubah bahasa dan channel game kapan saja di **Channels & Roles** di bagian atas server.',
+        sv: '🎭 **Roller & Språk — NIGHTGATE STUDIOS**\nDu kan ändra språk och spelkanaler när som helst via **Channels & Roles** högst upp på servern.',
+        el: '🎭 **Ρόλοι & Γλώσσες — NIGHTGATE STUDIOS**\nΜπορείτε να αλλάξετε γλώσσες και κανάλια παιχνιδιών από το **Channels & Roles** στην κορυφή.',
+        uk: '🎭 **Ролі та мови — NIGHTGATE STUDIOS**\nВи можете змінити мови та ігрові канали у розділі **Channels & Roles** угорі сервера.'
+      };
+      const text = rolesText[lang];
+      if (!text) return;
+      return interaction.reply({ content: text, flags: MessageFlags.Ephemeral });
+    }
+
     if (interaction.isStringSelectMenu() && interaction.customId === 'general_lang') {
       const lang = interaction.values[0];
       const genText = {
