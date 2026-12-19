@@ -76,6 +76,26 @@ module.exports = {
       });
     }
 
+    if (interaction.isStringSelectMenu() && interaction.customId === 'boosters_lang') {
+      const lang = interaction.values[0];
+      const textMap = {
+        ar: '💎 **مزايا داعمي السيرفر — NIGHTGATE STUDIOS**\nشكراً لدعمكم! يحصل البوسترز على:\n• شارة ورتبة مميزة\n• أولوية التقديم لرتبة **Playtester** الحصرية لتجربة **EtherWrath**\n• صلاحيات الصور والملفات والإيموجي والستيكرز الخارجية\n• أولوية في مراجعة الاقتراحات والأفكار',
+        es: '💎 **Beneficios para Boosters**\nRol exclusivo, acceso anticipado al Playtest de **EtherWrath**, permisos multimedia y prioridad en sugerencias.',
+        fr: '💎 **Avantages Boosters**\nRôle exclusif, accès anticipé au Playtest d’**EtherWrath**, permissions médias et priorité des suggestions.',
+        de: '💎 **Booster-Vorteile**\nExklusive Rolle, früher Zugang zum **EtherWrath**-Playtest, Medienrechte und Priorität bei Vorschlägen.',
+        tr: '💎 **Booster Avantajları**\nÖzel rol, **EtherWrath** Playtest önceliği, medya izinleri ve öneri önceliği.',
+        ja: '💎 **ブースター特典**\n専用ロール、**EtherWrath** プレイテスト優先応募、メディア権限、提案優先。',
+        pt: '💎 **Vantagens para Boosters**\nCargo exclusivo, acesso antecipado ao Playtest de **EtherWrath**, permissões de mídia e prioridade.',
+        ru: '💎 **Бонусы для бустеров**\nОсобая роль, ранний доступ к плейтесту **EtherWrath**, медиа-права и приоритет идей.',
+        ko: '💎 **부스터 혜택**\n전용 역할, **EtherWrath** 플레이테스트 우선 신청, 미디어 권한 및 제안 우선권.',
+        zh: '💎 **加成者福利**\n专属身份组、**EtherWrath** 测试优先申请、媒体权限和建议优先审核。',
+      };
+      return interaction.reply({
+        content: textMap[lang] || '💎 **Booster Perks**\nExclusive role & badge, **EtherWrath** Playtester application access (Boosters Only), media/emoji/sticker perks, and priority feedback!',
+        flags: MessageFlags.Ephemeral,
+      });
+    }
+
     if (interaction.isStringSelectMenu() && (interaction.customId === 'about_lang' || interaction.customId === 'rolesinfo_lang')) {
       const lang = interaction.values[0];
       const isAbout = interaction.customId === 'about_lang';
