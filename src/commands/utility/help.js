@@ -17,8 +17,6 @@ const categories = {
       '**/faq** — Frequently asked questions\n' +
       '**/serverinfo** — Display server statistics\n' +
       '**/userinfo** — Display details about a member\n' +
-      '**/rank** — Check XP and level\n' +
-      '**/leaderboard** — View top 10 most active members\n' +
       '**/help** — Open this help menu',
   },
   help_moderation: {
@@ -50,8 +48,6 @@ const categoriesAr = {
       { name: '/faq', value: 'الأسئلة الشائعة' },
       { name: '/serverinfo', value: 'عرض إحصائيات السيرفر' },
       { name: '/userinfo', value: 'عرض تفاصيل أي عضو' },
-      { name: '/rank', value: 'عرض المستوى والنقاط' },
-      { name: '/leaderboard', value: 'أكثر 10 أعضاء تفاعلاً' },
       { name: '/help', value: 'فتح قائمة المساعدة' },
     ],
   },
